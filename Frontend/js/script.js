@@ -91,6 +91,7 @@ let currentResumeId = null;
 
 function startBuilder() {
     builderSection.classList.remove("hidden");
+    goToStep(1);
     builderSection.scrollIntoView({
         behavior: "smooth",
         block: "start"
@@ -150,15 +151,13 @@ function selectTemplate(template) {
     selectedTemplate = template;
     startBuilder();
 
-    document.querySelectorAll(".builder-template").forEach(item => {
-        item.classList.remove("selected");
+    const templateLabel = document.getElementById("selectedTemplateLabel");
 
-        if (item.dataset.template === template) {
-            item.classList.add("selected");
-        }
-    });
+    if (templateLabel) {
+        templateLabel.textContent = template.charAt(0).toUpperCase() + template.slice(1);
+    }
 
-    goToStep(2);
+    showToast(template.charAt(0).toUpperCase() + template.slice(1) + " template selected!");
 }
 
 // 9. AI SUMMARY DEMO
@@ -248,23 +247,21 @@ async function processResume() {
     }
 
     const formData = getResumeData();
+
     const generateButton = document.querySelector(
-        "#builderStep2 .builder-footer .btn-primary"
+        "#builderStep1 .builder-footer .btn-primary"
     );
 
+    const progressBar = document.getElementById("processingBar");
+    const status = document.getElementById("processingStatus");
+
     generateButton.disabled = true;
-    generateButton.textContent = "Saving Resume...";
+    generateButton.innerHTML = "Generating Resume...";
 
     try {
-        const result = await saveResume(formData);
-        console.log("Resume saved successfully:", result);
-        showToast("Resume saved successfully!");
+        goToStep(2);
 
-        goToStep(3);
-
-        const progressBar = document.getElementById("processingBar");
-        const status = document.getElementById("processingStatus");
-        let progress = 0;
+        progressBar.style.width = "0%";
 
         const messages = [
             "Analyzing your details...",
@@ -274,26 +271,51 @@ async function processResume() {
             "Preparing your resume..."
         ];
 
-        const interval = setInterval(() => {
-            progress += 20;
-            progressBar.style.width = progress + "%";
-            status.textContent = messages[Math.min(Math.floor(progress / 20), 4)];
+        let progress = 0;
 
-            if (progress >= 100) {
-                clearInterval(interval);
-                generateATSScore();
-                goToStep(4);
-            }
-        }, 700);
+        const animation = new Promise(resolve => {
+            const interval = setInterval(() => {
+                progress += 20;
+
+                progressBar.style.width = progress + "%";
+
+                status.textContent = messages[
+                    Math.min((progress / 20) - 1, 4)
+                ];
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    resolve();
+                }
+            }, 700);
+        });
+
+        const saveOperation = saveResume(formData);
+
+        const result = await saveOperation;
+
+        console.log("Resume saved successfully:", result);
+
+        await animation;
+
+        generateATSScore();
+
+        goToStep(3);
+
+        showToast("Resume generated successfully!");
 
     } catch (error) {
-        console.error("Resume API Error:", error);
-        showToast(error.message);
+        console.error("Resume generation error:", error);
+
+        showToast(error.message || "Failed to generate resume.");
+
+        goToStep(1);
 
     } finally {
         generateButton.disabled = false;
+
         generateButton.innerHTML =
-            'Generate Resume <i class="fa-solid fa-wand-magic-sparkles"></i>';
+            'Generate My Resume <i class="fa-solid fa-wand-magic-sparkles"></i>';
     }
 }
 
@@ -538,16 +560,15 @@ async function downloadResume(format) {
 // 18. RESET BUILDER
 function restartBuilder() {
     document.getElementById("resumeForm").reset();
+
     currentResumeId = null;
     selectedTemplate = "modern";
 
-    document.querySelectorAll(".builder-template").forEach(item => {
-        item.classList.remove("selected");
+    const templateLabel = document.getElementById("selectedTemplateLabel");
 
-        if (item.dataset.template === "modern") {
-            item.classList.add("selected");
-        }
-    });
+    if (templateLabel) {
+        templateLabel.textContent = "Modern";
+    }
 
     goToStep(1);
 }
