@@ -627,5 +627,28 @@ function sendSuggestion(message) {
     document.getElementById("chatForm").requestSubmit();
 }
 
+
+// LOAD SAVED RESUMES
+async function loadResumes() {
+    const resumeList = document.getElementById("resumeList");
+
+    try {
+        const response = await fetch("/api/resumes");
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error("Could not load resumes.");
+        }
+
+        console.log("Fetched resumes:", result);
+
+    } catch (error) {
+        console.error("Error loading resumes:", error);
+        resumeList.innerHTML = "<p>Unable to load resumes.</p>";
+    }
+}
+
+loadResumes();
+
 // 21. INITIAL STATE
 goToStep(1);
