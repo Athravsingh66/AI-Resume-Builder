@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,7 +6,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>CVForge AI | AI Resume Builder</title>
+  <title>ReadyBuild Resume</title>
 
   <meta name="description"
     content="Build ATS-friendly resumes with AI. Create professional resumes, optimize your resume score, and get career guidance.">
@@ -18,6 +19,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="icon" href="assests/favicon.png">
 </head>
 
 <body>
@@ -25,15 +28,13 @@
   <!-- NAVBAR -->
 
   <nav class="navbar">
-
     <div class="nav-container">
 
       <a href="#" class="logo">
         <div class="logo-icon">
           <i class="fa-solid fa-file-lines"></i>
         </div>
-
-        <span>AI-Resume<span class="logo-ai"></span></span>
+        <span>ReadyBuild <span class="logo-ai">Resume</span></span>
       </a>
 
       <div class="nav-links">
@@ -45,22 +46,28 @@
 
       <div class="nav-actions">
 
-        <button class="theme-toggle" id="themeToggle">
+        <button class="theme-toggle" id="themeToggle" type="button">
           <i class="fa-solid fa-moon"></i>
         </button>
 
-        <button class="btn-login" onclick="openModal('loginModal')">
+        <button class="btn-login" id="loginNavBtn" type="button" onclick="openModal('loginModal')">
           Login
         </button>
 
-        <button class="btn-primary nav-register" onclick="openModal('registerModal')">
+        <button class="btn-primary nav-register" id="registerNavBtn" type="button" onclick="openModal('registerModal')">
           Get Started
         </button>
 
+        <span id="welcomeUser" style="display:none;">
+          Welcome, <strong id="navUserName"></strong>
+        </span>
+
+        <button class="btn-login" id="logoutNavBtn" type="button" style="display:none;" onclick="logoutUser()">
+          Logout
+        </button>
+
       </div>
-
     </div>
-
   </nav>
 
 
@@ -70,17 +77,14 @@
 
     <div class="hero-container">
 
-      <div class="hero-content">
+      <div class="hero-content reveal">
 
         <div class="hero-badge">
           <i class="fa-solid fa-sparkles"></i>
           AI-powered resume builder
         </div>
 
-        <h1>
-          Your next job starts with a
-          <span class="gradient-text">better resume.</span>
-        </h1>
+        <h1 id="heroTitle" class="hero-title"></h1>
 
         <p>
           Build professional, ATS-friendly resumes with AI.
@@ -90,12 +94,9 @@
 
         <div class="hero-buttons">
 
-          <button class="btn-primary hero-btn" onclick="startBuilder()">
-
+          <button class="btn-primary hero-btn" type="button" onclick="startBuilder()">
             Create My Resume
-
             <i class="fa-solid fa-arrow-right"></i>
-
           </button>
 
           <a href="#templates" class="btn-secondary">
@@ -122,63 +123,48 @@
           </div>
 
         </div>
-
       </div>
 
 
-      <!-- Resume Preview -->
+      <!-- RESUME PREVIEW -->
 
-      <div class="hero-visual">
+      <div class="hero-visual reveal">
 
         <div class="floating-card floating-top">
-
           <i class="fa-solid fa-circle-check"></i>
 
           <div>
             <strong>ATS Optimized</strong>
             <small>Resume analysis complete</small>
           </div>
-
         </div>
-
 
         <div class="resume-mockup">
 
           <div class="mockup-header">
-
-            <h2>Alex Morgan</h2>
-
+            <h2>Name</h2>
             <p>Software Engineer</p>
 
             <div class="mockup-contact">
-              alex@email.com | LinkedIn | GitHub
+              XYZ@email.com | LinkedIn | GitHub
             </div>
-
           </div>
 
           <div class="mockup-section">
-
             <h4>PROFESSIONAL SUMMARY</h4>
-
             <div class="mock-line"></div>
             <div class="mock-line"></div>
             <div class="mock-line short"></div>
-
           </div>
 
           <div class="mockup-section">
-
             <h4>EXPERIENCE</h4>
-
             <strong>Software Developer</strong>
-
             <div class="mock-line"></div>
             <div class="mock-line"></div>
-
           </div>
 
           <div class="mockup-section">
-
             <h4>SKILLS</h4>
 
             <div class="skill-tags">
@@ -187,11 +173,9 @@
               <span>SQL</span>
               <span>React</span>
             </div>
-
           </div>
 
         </div>
-
 
         <div class="floating-card floating-bottom">
 
@@ -205,31 +189,39 @@
           </div>
 
         </div>
-
       </div>
 
     </div>
-
   </section>
+
 
   <!-- MY RESUMES -->
+
   <section class="section" id="my-resumes">
+
     <div class="section-container">
 
-      <div class="section-heading">
+      <div class="section-heading reveal">
+
         <span class="section-label">YOUR RESUMES</span>
+
         <h2>My <span class="gradient-text">Resumes</span></h2>
+
         <p>View and manage your saved resumes.</p>
+
       </div>
 
-      <div class="my-resumes-container">
+      <div class="my-resumes-container reveal">
+
         <div id="resumeList">
-          <p id="noResumes">Loading your resumes...</p>
+          <p id="noResumes">Please login first to check your saved resumes.</p>
         </div>
+
       </div>
 
     </div>
   </section>
+
 
   <!-- FEATURES -->
 
@@ -237,11 +229,12 @@
 
     <div class="section-container">
 
-      <div class="section-heading">
+      <div class="section-heading reveal">
 
         <span class="section-label">POWERFUL FEATURES</span>
 
-        <h2>Everything you need to build<br>
+        <h2>
+          Everything you need to build<br>
           <span class="gradient-text">a winning resume</span>
         </h2>
 
@@ -252,11 +245,9 @@
 
       </div>
 
-
       <div class="features-grid">
 
-        <div class="feature-card">
-
+        <div class="feature-card reveal">
           <div class="feature-icon purple">
             <i class="fa-solid fa-wand-magic-sparkles"></i>
           </div>
@@ -267,12 +258,9 @@
             Generate professional resume content
             using your personal information and career goals.
           </p>
-
         </div>
 
-
-        <div class="feature-card">
-
+        <div class="feature-card reveal">
           <div class="feature-icon green">
             <i class="fa-solid fa-chart-line"></i>
           </div>
@@ -283,12 +271,9 @@
             Analyze formatting, keywords, skills,
             structure, and readability.
           </p>
-
         </div>
 
-
-        <div class="feature-card">
-
+        <div class="feature-card reveal">
           <div class="feature-icon blue">
             <i class="fa-solid fa-comments"></i>
           </div>
@@ -299,12 +284,9 @@
             Ask questions about resumes,
             interviews, careers, and job applications.
           </p>
-
         </div>
 
-
-        <div class="feature-card">
-
+        <div class="feature-card reveal">
           <div class="feature-icon orange">
             <i class="fa-solid fa-file-pdf"></i>
           </div>
@@ -315,13 +297,10 @@
             Download your resume in a professional
             format ready for applications.
           </p>
-
         </div>
 
       </div>
-
     </div>
-
   </section>
 
 
@@ -331,162 +310,378 @@
 
     <div class="section-container">
 
-      <div class="section-heading">
+      <div class="section-heading reveal">
 
         <span class="section-label">RESUME TEMPLATES</span>
 
-        <h2>Choose your <span class="gradient-text">style</span></h2>
+        <h2>
+          Choose a template that
+          <span class="gradient-text">fits your career</span>
+        </h2>
 
         <p>
-          Professional templates designed to make your
-          experience stand out.
+          See a real visual preview before you start.
+          Clean layouts designed for recruiters and ATS readability.
         </p>
 
       </div>
 
-
       <div class="templates-grid">
 
+        <!-- TEMPLATE 1: MODERN -->
 
-        <!-- Template 1 -->
-
-        <div class="template-card">
+        <div class="template-card reveal">
 
           <div class="template-preview template-modern">
 
-            <div class="preview-sidebar">
-              <div class="preview-avatar"></div>
-              <div class="preview-line"></div>
-              <div class="preview-line"></div>
-              <div class="preview-line"></div>
-            </div>
+            <svg class="resume-template-image" viewBox="0 0 420 594" role="img"
+              aria-label="Modern resume template preview" xmlns="http://www.w3.org/2000/svg">
 
-            <div class="preview-content">
-              <div class="preview-title"></div>
-              <div class="preview-line"></div>
-              <div class="preview-line"></div>
+              <rect width="420" height="594" fill="#fff" />
+              <rect width="128" height="594" fill="#172b4d" />
 
-              <h5>EXPERIENCE</h5>
+              <circle cx="64" cy="68" r="35" fill="#dbeafe" />
+              <circle cx="64" cy="68" r="29" fill="#93c5fd" />
 
-              <div class="preview-line"></div>
-              <div class="preview-line"></div>
+              <text x="64" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#17345c">AM</text>
 
-              <h5>EDUCATION</h5>
+              <text x="20" y="133" font-size="11" font-weight="700" fill="#fff" letter-spacing="1">CONTACT</text>
 
-              <div class="preview-line"></div>
-            </div>
+              <rect x="20" y="145" width="87" height="4" rx="2" fill="#93c5fd" />
 
+              <g fill="#dce6f5" font-size="8.5">
+                <text x="20" y="166">alex@email.com</text>
+                <text x="20" y="183">+1 555 0123</text>
+                <text x="20" y="200">New York, USA</text>
+                <text x="20" y="217">linkedin.com/in/alex</text>
+              </g>
+
+              <text x="20" y="254" font-size="11" font-weight="700" fill="#fff" letter-spacing="1">CORE SKILLS</text>
+
+              <rect x="20" y="266" width="87" height="4" rx="2" fill="#93c5fd" />
+
+              <g fill="#dce6f5" font-size="8.5">
+                <text x="20" y="287">JavaScript</text>
+                <text x="20" y="303">React &amp; Node</text>
+                <text x="20" y="319">Python</text>
+                <text x="20" y="335">SQL / Git</text>
+              </g>
+
+              <text x="20" y="372" font-size="11" font-weight="700" fill="#fff" letter-spacing="1">EDUCATION</text>
+
+              <rect x="20" y="384" width="87" height="4" rx="2" fill="#93c5fd" />
+
+              <g fill="#dce6f5" font-size="8">
+                <text x="20" y="405">B.S. Computer Science</text>
+                <text x="20" y="420">University Name</text>
+                <text x="20" y="435">2020 - 2024</text>
+              </g>
+
+              <text x="154" y="58" font-size="25" font-weight="800" fill="#172b4d">ALEX MORGAN</text>
+              <text x="154" y="80" font-size="12" fill="#2563eb" font-weight="700">SOFTWARE ENGINEER</text>
+
+              <rect x="154" y="94" width="232" height="2" fill="#dbeafe" />
+
+              <text x="154" y="124" font-size="12" font-weight="700" fill="#172b4d">PROFILE</text>
+
+              <g fill="#9aa8ba">
+                <rect x="154" y="138" width="232" height="5" rx="2" />
+                <rect x="154" y="150" width="220" height="5" rx="2" />
+                <rect x="154" y="162" width="198" height="5" rx="2" />
+              </g>
+
+              <text x="154" y="202" font-size="12" font-weight="700" fill="#172b4d">EXPERIENCE</text>
+
+              <text x="154" y="222" font-size="10" font-weight="700" fill="#334155">Frontend Developer | Company</text>
+              <text x="154" y="236" font-size="8" fill="#64748b">2022 - Present</text>
+
+              <g fill="#9aa8ba">
+                <rect x="154" y="249" width="230" height="4" rx="2" />
+                <rect x="154" y="260" width="215" height="4" rx="2" />
+                <rect x="154" y="271" width="226" height="4" rx="2" />
+              </g>
+
+              <text x="154" y="310" font-size="12" font-weight="700" fill="#172b4d">PROJECTS</text>
+              <text x="154" y="330" font-size="10" font-weight="700" fill="#334155">Portfolio Website</text>
+
+              <g fill="#9aa8ba">
+                <rect x="154" y="342" width="225" height="4" rx="2" />
+                <rect x="154" y="353" width="208" height="4" rx="2" />
+                <rect x="154" y="364" width="220" height="4" rx="2" />
+              </g>
+
+              <text x="154" y="405" font-size="12" font-weight="700" fill="#172b4d">CERTIFICATIONS</text>
+
+              <g fill="#9aa8ba">
+                <rect x="154" y="419" width="230" height="4" rx="2" />
+                <rect x="154" y="430" width="200" height="4" rx="2" />
+                <rect x="154" y="441" width="220" height="4" rx="2" />
+              </g>
+
+              <text x="154" y="481" font-size="12" font-weight="700" fill="#172b4d">ACHIEVEMENTS</text>
+
+              <g fill="#9aa8ba">
+                <rect x="154" y="495" width="230" height="4" rx="2" />
+                <rect x="154" y="506" width="210" height="4" rx="2" />
+              </g>
+
+            </svg>
           </div>
 
           <div class="template-info">
-
             <div>
               <h3>Modern</h3>
-              <p>Clean & professional</p>
+              <p>Bold sidebar and clear sections</p>
+              <small>Recommended for tech &amp; creative roles</small>
             </div>
 
-            <button class="template-select" onclick="selectTemplate('modern')">
-              Select
+            <button class="template-select" type="button" onclick="selectTemplate('modern')">
+              Use Template
             </button>
-
           </div>
-
         </div>
 
 
-        <!-- Template 2 -->
+        <!-- TEMPLATE 2: CLASSIC -->
 
-        <div class="template-card">
+        <div class="template-card reveal">
 
           <div class="template-preview template-classic">
 
-            <div class="classic-preview">
+            <svg class="resume-template-image" viewBox="0 0 420 594" role="img"
+              aria-label="Classic resume template preview" xmlns="http://www.w3.org/2000/svg">
 
-              <div class="classic-name"></div>
+              <rect width="420" height="594" fill="#fff" />
 
-              <div class="classic-line"></div>
+              <text x="210" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#202a36">
+                JORDAN TAYLOR
+              </text>
 
-              <h5>SUMMARY</h5>
+              <text x="210" y="75" text-anchor="middle" font-size="11" fill="#475569">
+                MARKETING &amp; BUSINESS PROFESSIONAL
+              </text>
 
-              <div class="preview-line"></div>
+              <text x="210" y="94" text-anchor="middle" font-size="8.5" fill="#64748b">
+                jordan@email.com | +1 555 0188 | linkedin.com/in/jordan
+              </text>
 
-              <h5>EXPERIENCE</h5>
+              <line x1="36" y1="111" x2="384" y2="111" stroke="#475569" stroke-width="1.5" />
 
-              <div class="preview-line"></div>
-              <div class="preview-line"></div>
+              <text x="38" y="142" font-size="12" font-weight="700" fill="#202a36">
+                PROFESSIONAL SUMMARY
+              </text>
 
-              <h5>EDUCATION</h5>
+              <g fill="#a1aab5">
+                <rect x="38" y="156" width="344" height="4" rx="2" />
+                <rect x="38" y="168" width="330" height="4" rx="2" />
+                <rect x="38" y="180" width="300" height="4" rx="2" />
+              </g>
 
-              <div class="preview-line"></div>
+              <text x="38" y="218" font-size="12" font-weight="700" fill="#202a36">
+                WORK EXPERIENCE
+              </text>
 
-            </div>
+              <text x="38" y="239" font-size="10" font-weight="700" fill="#334155">
+                Marketing Associate | Company Name
+              </text>
 
+              <text x="382" y="239" text-anchor="end" font-size="8" fill="#64748b">
+                2021 - Present
+              </text>
+
+              <g fill="#a1aab5">
+                <rect x="38" y="251" width="340" height="4" rx="2" />
+                <rect x="38" y="263" width="322" height="4" rx="2" />
+                <rect x="38" y="275" width="330" height="4" rx="2" />
+              </g>
+
+              <text x="38" y="300" font-size="10" font-weight="700" fill="#334155">
+                Business Intern | Previous Company
+              </text>
+
+              <text x="382" y="300" text-anchor="end" font-size="8" fill="#64748b">
+                2020 - 2021
+              </text>
+
+              <g fill="#a1aab5">
+                <rect x="38" y="312" width="335" height="4" rx="2" />
+                <rect x="38" y="324" width="315" height="4" rx="2" />
+              </g>
+
+              <text x="38" y="362" font-size="12" font-weight="700" fill="#202a36">
+                EDUCATION
+              </text>
+
+              <text x="38" y="383" font-size="10" font-weight="700" fill="#334155">
+                Bachelor of Business Administration
+              </text>
+
+              <text x="38" y="397" font-size="8.5" fill="#64748b">
+                University Name | 2017 - 2020
+              </text>
+
+              <g fill="#a1aab5">
+                <rect x="38" y="411" width="300" height="4" rx="2" />
+              </g>
+
+              <text x="38" y="450" font-size="12" font-weight="700" fill="#202a36">
+                SKILLS
+              </text>
+
+              <text x="38" y="470" font-size="9" fill="#475569">
+                Communication • Project Coordination • Research
+              </text>
+
+              <text x="38" y="485" font-size="9" fill="#475569">
+                Microsoft Office • Data Analysis • Team Leadership
+              </text>
+
+              <text x="38" y="525" font-size="12" font-weight="700" fill="#202a36">
+                CERTIFICATIONS
+              </text>
+
+              <g fill="#a1aab5">
+                <rect x="38" y="539" width="335" height="4" rx="2" />
+                <rect x="38" y="551" width="300" height="4" rx="2" />
+              </g>
+
+            </svg>
           </div>
 
           <div class="template-info">
-
             <div>
               <h3>Classic</h3>
-              <p>Traditional ATS-friendly</p>
+              <p>Traditional, recruiter-friendly layout</p>
+              <small>Best for corporate and formal roles</small>
             </div>
 
-            <button class="template-select" onclick="selectTemplate('classic')">
-              Select
+            <button class="template-select" type="button" onclick="selectTemplate('classic')">
+              Use Template
             </button>
-
           </div>
-
         </div>
 
 
-        <!-- Template 3 -->
+        <!-- TEMPLATE 3: MINIMAL -->
 
-        <div class="template-card">
+        <div class="template-card reveal">
 
           <div class="template-preview template-minimal">
 
-            <div class="minimal-preview">
+            <svg class="resume-template-image" viewBox="0 0 420 594" role="img"
+              aria-label="Minimal resume template preview" xmlns="http://www.w3.org/2000/svg">
 
-              <div class="minimal-name"></div>
+              <rect width="420" height="594" fill="#fff" />
 
-              <div class="minimal-line"></div>
+              <rect x="36" y="35" width="4" height="64" fill="#0f766e" />
 
-              <h5>PROFILE</h5>
+              <text x="55" y="60" font-size="26" font-weight="700" fill="#17212b">
+                SAM RIVERA
+              </text>
 
-              <div class="preview-line"></div>
-              <div class="preview-line"></div>
+              <text x="55" y="80" font-size="11" fill="#0f766e" font-weight="700">
+                PRODUCT DESIGNER
+              </text>
 
-              <h5>SKILLS</h5>
+              <text x="55" y="100" font-size="8.5" fill="#64748b">
+                sam@email.com • Portfolio • LinkedIn
+              </text>
 
-              <div class="preview-line"></div>
+              <line x1="36" y1="122" x2="384" y2="122" stroke="#d1d5db" />
 
-              <h5>PROJECTS</h5>
+              <text x="36" y="151" font-size="11" font-weight="700" fill="#0f766e" letter-spacing="1">
+                ABOUT
+              </text>
 
-              <div class="preview-line"></div>
+              <g fill="#9aa3ad">
+                <rect x="36" y="164" width="345" height="4" rx="2" />
+                <rect x="36" y="176" width="326" height="4" rx="2" />
+                <rect x="36" y="188" width="302" height="4" rx="2" />
+              </g>
 
-            </div>
+              <text x="36" y="226" font-size="11" font-weight="700" fill="#0f766e" letter-spacing="1">
+                EXPERIENCE
+              </text>
 
+              <text x="36" y="247" font-size="10" font-weight="700" fill="#293746">
+                Product Designer · Studio
+              </text>
+
+              <text x="384" y="247" text-anchor="end" font-size="8" fill="#64748b">
+                2022—Now
+              </text>
+
+              <g fill="#9aa3ad">
+                <rect x="36" y="260" width="344" height="4" rx="2" />
+                <rect x="36" y="272" width="325" height="4" rx="2" />
+                <rect x="36" y="284" width="336" height="4" rx="2" />
+              </g>
+
+              <text x="36" y="310" font-size="10" font-weight="700" fill="#293746">
+                UX Intern · Design Company
+              </text>
+
+              <text x="384" y="310" text-anchor="end" font-size="8" fill="#64748b">
+                2021—2022
+              </text>
+
+              <g fill="#9aa3ad">
+                <rect x="36" y="323" width="340" height="4" rx="2" />
+                <rect x="36" y="335" width="320" height="4" rx="2" />
+              </g>
+
+              <text x="36" y="374" font-size="11" font-weight="700" fill="#0f766e" letter-spacing="1">
+                SELECTED PROJECTS
+              </text>
+
+              <text x="36" y="395" font-size="10" font-weight="700" fill="#293746">
+                Mobile Banking Experience
+              </text>
+
+              <g fill="#9aa3ad">
+                <rect x="36" y="408" width="340" height="4" rx="2" />
+                <rect x="36" y="420" width="322" height="4" rx="2" />
+              </g>
+
+              <text x="36" y="450" font-size="10" font-weight="700" fill="#293746">
+                E-commerce Design System
+              </text>
+
+              <g fill="#9aa3ad">
+                <rect x="36" y="463" width="335" height="4" rx="2" />
+                <rect x="36" y="475" width="300" height="4" rx="2" />
+              </g>
+
+              <text x="36" y="514" font-size="11" font-weight="700" fill="#0f766e" letter-spacing="1">
+                SKILLS &amp; EDUCATION
+              </text>
+
+              <text x="36" y="535" font-size="9" fill="#475569">
+                Figma · Prototyping · Research · Design Systems
+              </text>
+
+              <text x="36" y="550" font-size="9" fill="#475569">
+                B.Des, University Name · 2017—2021
+              </text>
+
+            </svg>
           </div>
 
           <div class="template-info">
-
             <div>
               <h3>Minimal</h3>
-              <p>Simple & elegant</p>
+              <p>Elegant spacing and simple typography</p>
+              <small>Great for clean, focused resumes</small>
             </div>
 
-            <button class="template-select" onclick="selectTemplate('minimal')">
-              Select
+            <button class="template-select" type="button" onclick="selectTemplate('minimal')">
+              Use Template
             </button>
-
           </div>
-
         </div>
 
       </div>
-
     </div>
-
   </section>
 
 
@@ -496,7 +691,7 @@
 
     <div class="section-container">
 
-      <div class="section-heading">
+      <div class="section-heading reveal">
 
         <span class="section-label">SIMPLE PROCESS</span>
 
@@ -504,76 +699,50 @@
 
       </div>
 
-
       <div class="steps-grid">
 
-        <div class="step-card">
-
+        <div class="step-card reveal">
           <div class="step-number">01</div>
+          <i class="fa-solid fa-palette"></i>
+          <h3>Choose Template</h3>
+          <p>
+            Select a professional resume design
+            that suits your career.
+          </p>
+        </div>
 
+        <div class="step-card reveal">
+          <div class="step-number">02</div>
           <i class="fa-solid fa-user"></i>
-
           <h3>Add Your Details</h3>
-
           <p>
             Enter your personal information,
             education, skills, and experience.
           </p>
-
         </div>
 
-
-        <div class="step-card">
-
-          <div class="step-number">02</div>
-
-          <i class="fa-solid fa-palette"></i>
-
-          <h3>Choose Template</h3>
-
-          <p>
-            Select the professional resume design
-            that suits your career.
-          </p>
-
-        </div>
-
-
-        <div class="step-card">
-
+        <div class="step-card reveal">
           <div class="step-number">03</div>
-
           <i class="fa-solid fa-brain"></i>
-
           <h3>AI Optimization</h3>
-
           <p>
             AI improves your content and analyzes
             ATS compatibility.
           </p>
-
         </div>
 
-
-        <div class="step-card">
-
+        <div class="step-card reveal">
           <div class="step-number">04</div>
-
           <i class="fa-solid fa-download"></i>
-
           <h3>Download</h3>
-
           <p>
             Preview your resume and download
             your finished document.
           </p>
-
         </div>
 
       </div>
-
     </div>
-
   </section>
 
 
@@ -581,7 +750,7 @@
 
   <section class="cta-section">
 
-    <div class="cta-container">
+    <div class="cta-container reveal">
 
       <div class="cta-badge">
         <i class="fa-solid fa-sparkles"></i>
@@ -598,16 +767,12 @@
         and take the next step in your career.
       </p>
 
-      <button class="btn-primary cta-btn" onclick="startBuilder()">
-
+      <button class="btn-primary cta-btn" type="button" onclick="startBuilder()">
         Start Building For Free
-
         <i class="fa-solid fa-arrow-right"></i>
-
       </button>
 
     </div>
-
   </section>
 
 
@@ -618,13 +783,10 @@
     <div class="footer-container">
 
       <a href="#" class="logo">
-
         <div class="logo-icon">
           <i class="fa-solid fa-file-lines"></i>
         </div>
-
-        <span>CVForge<span class="logo-ai">AI</span></span>
-
+        <span>ReadyBuild Resume</span>
       </a>
 
       <p>
@@ -632,154 +794,264 @@
       </p>
 
       <div class="footer-bottom">
-        © 2026 CVForge AI. All rights reserved.
+        © 2026 ReadyBuild Resume. All rights reserved.
       </div>
 
     </div>
-
   </footer>
 
 
-  <!-- LOGIN MODAL -->
 
-  <div class="modal-overlay" id="loginModal">
+<!-- LOGIN MODAL -->
 
-    <div class="modal">
+<div class="modal-overlay" id="loginModal">
 
-      <button class="modal-close" onclick="closeModal('loginModal')">
-        &times;
+  <div class="modal">
+
+    <button class="modal-close" type="button" onclick="closeModal('loginModal')">
+      &times;
+    </button>
+
+    <div class="modal-logo">
+      <i class="fa-solid fa-file-lines"></i>
+    </div>
+
+    <h2>Welcome back</h2>
+
+    <p class="modal-description">
+      Login to continue building your resume.
+    </p>
+
+    <form id="loginForm">
+
+      <label for="loginEmail">Email Address</label>
+      <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+      <div style="text-align:right; margin: 5px 0 15px;">
+        <button
+          type="button"
+          onclick="switchModal('loginModal','forgotPasswordModal')"
+          style="background:none; border:none; color:#6366f1; cursor:pointer; font-weight:600;"
+        >
+          Forgot Password?
+        </button>
+      </div>
+
+      <button type="submit" class="btn-primary modal-submit">
+        Login
       </button>
 
-      <div class="modal-logo">
-        <i class="fa-solid fa-file-lines"></i>
-      </div>
+    </form>
 
-      <h2>Welcome back</h2>
+    <div class="modal-switch">
+      Don't have an account?
 
-      <p class="modal-description">
-        Login to continue building your resume.
-      </p>
-
-      <form id="loginForm">
-
-        <label>Email Address</label>
-
-        <input type="email" id="loginEmail" placeholder="Enter your email" required>
-
-        <label>Password</label>
-
-        <input type="password" id="loginPassword" placeholder="Enter your password" required>
-
-        <button type="submit" class="btn-primary modal-submit">
-          Login
-        </button>
-
-      </form>
-
-      <div class="modal-switch">
-        Don't have an account?
-        <button onclick="switchModal('loginModal','registerModal')">
-          Register
-        </button>
-      </div>
-
+      <button type="button" onclick="switchModal('loginModal','registerModal')">
+        Register
+      </button>
     </div>
 
   </div>
+</div>
 
+<!-- FORGOT PASSWORD MODAL -->
 
-  <!-- REGISTER MODAL -->
+<div class="modal-overlay" id="forgotPasswordModal">
 
-  <div class="modal-overlay" id="registerModal">
+  <div class="modal">
 
-    <div class="modal">
+    <button class="modal-close" type="button" onclick="closeModal('forgotPasswordModal')">
+      &times;
+    </button>
 
-      <button class="modal-close" onclick="closeModal('registerModal')">
-        &times;
-      </button>
-
-      <div class="modal-logo">
-        <i class="fa-solid fa-file-lines"></i>
-      </div>
-
-      <h2>Create account</h2>
-
-      <p class="modal-description">
-        Start building your professional resume.
-      </p>
-
-      <form id="registerForm">
-
-        <label>Full Name</label>
-
-        <input type="text" id="registerName" placeholder="Enter your name" required>
-
-        <label>Email Address</label>
-
-        <input type="email" id="registerEmail" placeholder="Enter your email" required>
-
-        <label>Password</label>
-
-        <input type="password" id="registerPassword" placeholder="Create a password" minlength="8" required>
-
-        <button type="submit" class="btn-primary modal-submit">
-          Send OTP
-        </button>
-
-      </form>
-
-      <div class="modal-switch">
-        Already have an account?
-        <button onclick="switchModal('registerModal','loginModal')">
-          Login
-        </button>
-      </div>
-
+    <div class="modal-logo">
+      <i class="fa-solid fa-lock"></i>
     </div>
 
-  </div>
+    <h2>Forgot Password?</h2>
+
+    <p class="modal-description">
+      Enter your registered email address to reset your password.
+    </p>
 
 
-  <!-- OTP MODAL -->
+    <!-- STEP 1: ENTER EMAIL -->
 
-  <div class="modal-overlay" id="otpModal">
+    <form id="forgotPasswordForm">
 
-    <div class="modal">
+      <label for="forgotEmail">Email Address</label>
 
-      <button class="modal-close" onclick="closeModal('otpModal')">
-        &times;
+      <input
+        type="email"
+        id="forgotEmail"
+        placeholder="Enter your registered email"
+        required
+      >
+
+      <button type="submit" class="btn-primary modal-submit" id="sendResetOTPButton">
+        <i class="fa-solid fa-envelope"></i>
+        Send OTP
       </button>
 
-      <div class="modal-logo">
-        <i class="fa-solid fa-shield-halved"></i>
-      </div>
+    </form>
 
-      <h2>Verify your email</h2>
+
+    <!-- STEP 2: VERIFY OTP -->
+
+    <div id="forgotOtpSection" style="display:none;">
 
       <p class="modal-description">
-        Enter the OTP sent to your email.
+        We've sent a 6-digit OTP to your email address.
       </p>
 
-      <form id="otpForm">
+      <form id="forgotOtpForm">
 
-        <label>Verification Code</label>
+        <label for="forgotOTP">Enter OTP</label>
 
-        <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6" required>
+        <input
+          type="text"
+          id="forgotOTP"
+          placeholder="Enter 6-digit OTP"
+          maxlength="6"
+          inputmode="numeric"
+          required
+        >
 
-        <button type="submit" class="btn-primary modal-submit">
+        <button type="submit" class="btn-primary modal-submit" id="verifyResetOTPButton">
           Verify OTP
         </button>
 
       </form>
 
-      <button class="resend-otp" id="resendOtp">
-        Resend OTP
+    </div>
+
+
+    <!-- STEP 3: CREATE NEW PASSWORD -->
+
+    <div id="resetPasswordSection" style="display:none;">
+
+      <p class="modal-description">
+        OTP verified! Create your new password.
+      </p>
+
+      <form id="resetPasswordForm">
+
+        <label for="resetNewPassword">New Password</label>
+
+        <input
+          type="password"
+          id="resetNewPassword"
+          placeholder="Enter new password"
+          minlength="8"
+          required
+        >
+
+        <label for="resetConfirmPassword">Confirm New Password</label>
+
+        <input
+          type="password"
+          id="resetConfirmPassword"
+          placeholder="Confirm new password"
+          minlength="8"
+          required
+        >
+
+        <button type="submit" class="btn-primary modal-submit" id="updatePasswordButton">
+          Update Password
+        </button>
+
+      </form>
+
+    </div>
+
+
+    <!-- STATUS MESSAGE -->
+
+    <p id="forgotPasswordMessage" style="margin-top:15px; text-align:center;"></p>
+
+
+    <div class="modal-switch">
+
+      Remember your password?
+
+      <button type="button" onclick="switchModal('forgotPasswordModal','loginModal')">
+        Login
       </button>
 
     </div>
 
   </div>
+</div>
 
+
+
+<!-- REGISTER MODAL -->
+
+<div class="modal-overlay" id="registerModal">
+
+  <div class="modal">
+
+    <button class="modal-close" type="button" onclick="closeModal('registerModal')">
+      &times;
+    </button>
+
+    <div class="modal-logo">
+      <i class="fa-solid fa-file-lines"></i>
+    </div>
+
+    <h2>Create account</h2>
+
+    <p class="modal-description">
+      Start building your professional resume.
+    </p>
+
+    <form id="registerForm">
+
+      <label for="registerName">Full Name</label>
+      <input
+        type="text"
+        id="registerName"
+        placeholder="Enter your name"
+        required
+      >
+
+      <label for="registerEmail">Email Address</label>
+      <input
+        type="email"
+        id="registerEmail"
+        placeholder="Enter your email"
+        required
+      >
+
+      <label for="registerPassword">Password</label>
+      <input
+        type="password"
+        id="registerPassword"
+        placeholder="Create a password"
+        minlength="8"
+        required
+      >
+
+      <button type="submit" class="btn-primary modal-submit">
+        <i class="fa-solid fa-envelope"></i>
+        Send OTP
+      </button>
+
+    </form>
+
+    <div class="modal-switch">
+      Already have an account?
+
+      <button type="button" onclick="switchModal('registerModal','loginModal')">
+        Login
+      </button>
+    </div>
+
+  </div>
+</div>
 
   <!-- RESUME BUILDER -->
 
@@ -789,7 +1061,7 @@
 
       <div class="builder-header">
 
-        <button class="back-home" onclick="closeBuilder()">
+        <button class="back-home" type="button" onclick="closeBuilder()">
           <i class="fa-solid fa-arrow-left"></i>
           Back to Home
         </button>
@@ -801,7 +1073,7 @@
       </div>
 
 
-      <!-- Progress -->
+      <!-- PROGRESS -->
 
       <div class="progress-wrapper">
 
@@ -814,27 +1086,20 @@
 
         <div class="progress-step" data-step="2">
           <span>2</span>
-          <small>Template</small>
+          <small>AI Process</small>
         </div>
 
         <div class="progress-line"></div>
 
         <div class="progress-step" data-step="3">
           <span>3</span>
-          <small>AI Process</small>
-        </div>
-
-        <div class="progress-line"></div>
-
-        <div class="progress-step" data-step="4">
-          <span>4</span>
           <small>Complete</small>
         </div>
 
       </div>
 
 
-      <!-- STEP 1 -->
+      <!-- STEP 1: PERSONAL DETAILS -->
 
       <div class="builder-panel active" id="builderStep1">
 
@@ -844,209 +1109,163 @@
 
           <p>Tell us about yourself.</p>
 
+          <p class="required-note">
+            <span class="required-star">*</span>
+            Fields marked with * are required.
+          </p>
+
+          <div class="selected-template-display">
+            <i class="fa-solid fa-file-lines"></i>
+            Selected Template:
+            <strong id="selectedTemplateLabel">Modern</strong>
+          </div>
+
           <form id="resumeForm">
 
             <div class="form-grid">
 
               <div class="form-group">
-                <label>Full Name</label>
+                <label for="fullName">
+                  Full Name <span class="required-star">*</span>
+                </label>
                 <input type="text" id="fullName" placeholder="Your full name" required>
               </div>
 
-              <div class="form-group">
-                <label>Professional Title</label>
-                <input type="text" id="jobTitle" placeholder="Software Developer">
+              <div class="form-group" id="profilePhotoGroup" style="display:none;">
+                <label for="profilePhoto">Profile Photo (Optional)</label>
+                <input type="file" id="profilePhoto" accept="image/jpeg, image/png, image/webp">
+                <small>
+                  Upload a professional photo (JPG, PNG or WebP).
+                </small>
               </div>
 
               <div class="form-group">
-                <label>Email</label>
-                <input type="email" id="resumeEmail" placeholder="your@email.com">
+                <label for="jobTitle">
+                  Professional Title <span class="required-star">*</span>
+                </label>
+                <input type="text" id="jobTitle" placeholder="Software Developer" required>
               </div>
 
               <div class="form-group">
-                <label>Phone</label>
-                <input type="tel" id="resumePhone" placeholder="+91 XXXXX XXXXX">
+                <label for="resumeEmail">
+                  Email <span class="required-star">*</span>
+                </label>
+                <input type="email" id="resumeEmail" placeholder="your@email.com" required>
               </div>
 
               <div class="form-group">
-                <label>Location</label>
+                <label for="resumePhone">
+                  Phone <span class="required-star">*</span>
+                </label>
+                <input type="tel" id="resumePhone" placeholder="+91 XXXXX XXXXX" required>
+              </div>
+
+              <div class="form-group">
+                <label for="resumeLocation">Location</label>
                 <input type="text" id="resumeLocation" placeholder="City, Country">
               </div>
 
               <div class="form-group">
-                <label>LinkedIn</label>
+                <label for="linkedin">LinkedIn</label>
                 <input type="url" id="linkedin" placeholder="LinkedIn URL">
               </div>
 
               <div class="form-group">
-                <label>GitHub / Portfolio</label>
+                <label for="portfolio">GitHub / Portfolio</label>
                 <input type="url" id="portfolio" placeholder="Portfolio URL">
               </div>
 
               <div class="form-group">
-                <label>Target Job Role</label>
-                <input type="text" id="targetRole" placeholder="AI Engineer">
+                <label for="targetRole">
+                  Target Job Role <span class="required-star">*</span>
+                </label>
+                <input type="text" id="targetRole" placeholder="AI Engineer" required>
               </div>
 
             </div>
 
 
-            <div class="form-group full-width">
+            <!-- PROFESSIONAL SUMMARY -->
 
-              <label>Professional Summary</label>
+            <div class="form-group full-width">
+              <label for="summary">Professional Summary</label>
 
               <textarea id="summary" placeholder="Describe yourself, your experience, and career goals..."></textarea>
 
               <button type="button" class="ai-suggest-btn" onclick="generateSummary()">
-
                 <i class="fa-solid fa-wand-magic-sparkles"></i>
-
                 Improve with AI
-
               </button>
-
             </div>
 
 
+            <!-- EDUCATION -->
+
             <div class="form-group full-width">
+              <label for="education">
+                Education <span class="required-star">*</span>
+              </label>
 
-              <label>Education</label>
-
-              <textarea id="education" placeholder="Degree, college, graduation year, CGPA..."></textarea>
-
+              <textarea id="education" placeholder="Degree, college, graduation year, CGPA..." required></textarea>
             </div>
 
 
+            <!-- SKILLS -->
+
             <div class="form-group full-width">
+              <label for="skills">
+                Skills <span class="required-star">*</span>
+              </label>
 
-              <label>Skills</label>
-
-              <textarea id="skills" placeholder="Python, Java, SQL, HTML, CSS..."></textarea>
-
+              <textarea id="skills" placeholder="Python, Java, SQL, HTML, CSS..." required></textarea>
             </div>
 
 
-            <div class="form-group full-width">
+            <!-- EXPERIENCE -->
 
-              <label>Experience</label>
+            <div class="form-group full-width">
+              <label for="experience">Experience</label>
 
               <textarea id="experience"
                 placeholder="Internships, work experience, responsibilities, achievements..."></textarea>
-
             </div>
 
 
-            <div class="form-group full-width">
+            <!-- PROJECTS -->
 
-              <label>Projects</label>
+            <div class="form-group full-width">
+              <label for="projects">Projects</label>
 
               <textarea id="projects" placeholder="Project name, technologies used, features, results..."></textarea>
-
             </div>
 
+
+            <!-- CERTIFICATIONS -->
 
             <div class="form-group full-width">
-
-              <label>Certifications & Achievements</label>
+              <label for="certifications">Certifications &amp; Achievements</label>
 
               <textarea id="certifications" placeholder="Certifications, awards, accomplishments..."></textarea>
-
             </div>
 
 
+            <!-- GENERATE RESUME BUTTON -->
+
             <div class="builder-footer">
-
-              <button type="button" class="btn-primary" onclick="goToStep(2)">
-
-                Continue
-
-                <i class="fa-solid fa-arrow-right"></i>
-
+              <button type="button" class="btn-primary" onclick="processResume()">
+                Generate My Resume
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
               </button>
-
             </div>
 
           </form>
-
         </div>
-
       </div>
 
 
-      <!-- STEP 2 -->
+      <!-- STEP 2: AI PROCESSING -->
 
       <div class="builder-panel" id="builderStep2">
-
-        <div class="builder-card">
-
-          <h2>Choose Your Template</h2>
-
-          <p>Select a template for your resume.</p>
-
-          <div class="builder-template-grid">
-
-            <button class="builder-template selected" data-template="modern">
-
-              <div class="template-mini modern-mini">
-                Modern
-              </div>
-
-              <span>Modern</span>
-
-            </button>
-
-
-            <button class="builder-template" data-template="classic">
-
-              <div class="template-mini classic-mini">
-                Classic
-              </div>
-
-              <span>Classic</span>
-
-            </button>
-
-
-            <button class="builder-template" data-template="minimal">
-
-              <div class="template-mini minimal-mini">
-                Minimal
-              </div>
-
-              <span>Minimal</span>
-
-            </button>
-
-          </div>
-
-
-          <div class="builder-footer">
-
-            <button class="btn-secondary" onclick="goToStep(1)">
-
-              <i class="fa-solid fa-arrow-left"></i>
-              Back
-
-            </button>
-
-            <button class="btn-primary" onclick="processResume()">
-
-              Generate Resume
-
-              <i class="fa-solid fa-wand-magic-sparkles"></i>
-
-            </button>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- STEP 3 -->
-
-      <div class="builder-panel" id="builderStep3">
 
         <div class="processing-card">
 
@@ -1062,9 +1281,7 @@
           </p>
 
           <div class="processing-progress">
-
             <div class="processing-bar" id="processingBar"></div>
-
           </div>
 
           <div class="processing-status" id="processingStatus">
@@ -1072,13 +1289,12 @@
           </div>
 
         </div>
-
       </div>
 
 
-      <!-- STEP 4 -->
+      <!-- STEP 3: RESUME RESULT -->
 
-      <div class="builder-panel" id="builderStep4">
+      <div class="builder-panel" id="builderStep3">
 
         <div class="result-card">
 
@@ -1092,26 +1308,22 @@
             Your resume has been successfully generated.
           </p>
 
+
           <!-- ATS RESULT -->
 
           <div class="ats-result">
 
             <div class="ats-score-circle">
-
               <span id="atsScore">0</span>
-
               <small>ATS SCORE</small>
-
             </div>
 
             <div class="ats-info">
-
               <h3>Resume Analysis</h3>
 
               <p id="atsDescription">
                 Your resume analysis will appear here.
               </p>
-
             </div>
 
           </div>
@@ -1147,31 +1359,22 @@
 
           <div class="download-options">
 
-            <!-- PDF DOWNLOAD -->
-
-            <button class="download-btn pdf-btn" onclick="downloadResume('pdf')">
-
+            <button class="download-btn pdf-btn" type="button" onclick="downloadResume('pdf')">
               <i class="fa-solid fa-file-pdf"></i>
 
               <span>
                 <strong>Download PDF</strong>
                 <small>Best for job applications</small>
               </span>
-
             </button>
 
-
-            <!-- WORD DOWNLOAD -->
-
-            <button class="download-btn docx-btn" onclick="downloadResume('docx')">
-
+            <button class="download-btn docx-btn" type="button" onclick="downloadResume('docx')">
               <i class="fa-solid fa-file-word"></i>
 
               <span>
                 <strong>Download Word (.docx)</strong>
                 <small>Editable format</small>
               </span>
-
             </button>
 
           </div>
@@ -1181,46 +1384,67 @@
 
           <div class="resume-actions">
 
-            <button class="btn-secondary" onclick="alert('Resume preview will be added soon.')">
-
+            <button class="btn-secondary" type="button" onclick="previewResume()">
               <i class="fa-solid fa-eye"></i>
               Preview Resume
-
             </button>
 
-
-            <button class="btn-secondary" onclick="goToStep(1)">
-
+            <button class="btn-secondary" type="button" onclick="goToStep(1)">
               <i class="fa-solid fa-pen"></i>
               Edit Resume
-
             </button>
 
-
-            <button class="btn-secondary" onclick="restartBuilder()">
-
+            <button class="btn-secondary" type="button" onclick="restartBuilder()">
               Create Another
-
             </button>
 
           </div>
 
         </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- RESUME PREVIEW MODAL -->
+
+  <div class="modal-overlay" id="previewModal">
+
+    <div class="modal preview-modal">
+
+      <button class="modal-close" type="button" onclick="closeModal('previewModal')">
+        &times;
+      </button>
+
+      <h2>Resume Preview</h2>
+
+      <p>Review your generated resume.</p>
+
+      <div id="resumePreviewContent"></div>
+
+      <div class="resume-actions">
+
+        <button class="btn-primary" type="button" onclick="downloadResume('pdf')">
+          <i class="fa-solid fa-file-pdf"></i>
+          Download PDF
+        </button>
+
+        <button class="btn-secondary" type="button" onclick="closeModal('previewModal')">
+          Close Preview
+        </button>
 
       </div>
-    </div>
 
-  </section>
+    </div>
+  </div>
 
 
   <!-- AI CHATBOT -->
 
-  <button class="chat-launcher" id="chatLauncher">
-
+  <button class="chat-launcher" id="chatLauncher" type="button">
     <i class="fa-solid fa-comments"></i>
-
   </button>
-
 
   <div class="chat-window" id="chatWindow">
 
@@ -1231,11 +1455,11 @@
       </div>
 
       <div>
-        <strong>CVForge AI Assistant</strong>
+        <strong>ReadyBuild Resume Assistant</strong>
         <small>Ask me anything about your career</small>
       </div>
 
-      <button id="closeChat">
+      <button id="closeChat" type="button">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
@@ -1257,19 +1481,17 @@
           interviews, and career guidance.
 
         </div>
-
       </div>
-
     </div>
 
 
     <div class="chat-suggestions">
 
-      <button onclick="sendSuggestion('How can I improve my resume?')">
+      <button type="button" onclick="sendSuggestion('How can I improve my resume?')">
         Improve my resume
       </button>
 
-      <button onclick="sendSuggestion('What skills should I add?')">
+      <button type="button" onclick="sendSuggestion('What skills should I add?')">
         Recommended skills
       </button>
 
@@ -1281,25 +1503,25 @@
       <input type="text" id="chatInput" placeholder="Ask something..." required>
 
       <button type="submit">
-
         <i class="fa-solid fa-paper-plane"></i>
-
       </button>
 
     </form>
 
   </div>
+
+
   <!-- TOAST -->
 
   <div class="toast" id="toast">
-
     <i class="fa-solid fa-circle-check"></i>
-
     <span id="toastMessage">Success</span>
-
   </div>
 
 
+  <!-- EXTERNAL JAVASCRIPT -->
+
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
   <script src="js/script.js"></script>
 
 </body>

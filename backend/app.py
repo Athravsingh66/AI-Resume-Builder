@@ -1,13 +1,21 @@
 
 import os
 from flask import Flask, jsonify, send_from_directory
+from dotenv import load_dotenv
 
 from routes.test_route import test_bp
 from routes.resume_routes import resume_bp
+from routes.auth_routes import auth_bp
+
+
+# Load environment variables
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
+
+load_dotenv(os.path.join(BACKEND_DIR, ".env"))
 
 
 # Frontend folder path
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRONTEND_FOLDER = os.path.join(BASE_DIR, "frontend")
 
 
@@ -19,9 +27,20 @@ app = Flask(
 )
 
 
+# Configure Flask session
+app.secret_key = os.getenv("SECRET_KEY")
+
+if not app.secret_key:
+    raise ValueError("SECRET_KEY is missing from .env file")
+
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+
 # Register blueprints
 app.register_blueprint(test_bp)
 app.register_blueprint(resume_bp)
+app.register_blueprint(auth_bp)
 
 
 # Home route - serve HTML

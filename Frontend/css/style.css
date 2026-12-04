@@ -1,43 +1,53 @@
-/* Reset */
+
+/* =================================
+   1. RESET & GLOBAL VARIABLES
+================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Utility Classes */
 .hidden {
     display: none !important;
 }
 
-/* Global Variables */
 :root {
     --primary: #635bff;
     --primary-dark: #5145e5;
     --secondary: #8b5cf6;
     --accent: #14b8a6;
+
     --background: #f7f8fc;
     --surface: #ffffff;
     --surface-soft: #f0f2f9;
+
     --text: #172033;
     --text-muted: #697386;
+
     --border: #e5e8f0;
     --shadow: 0 10px 40px rgba(28, 35, 65, 0.08);
+
     --radius: 18px;
 }
 
-/* Dark Theme */
+/* DARK THEME */
+
 body.dark {
     --background: #0b1020;
     --surface: #151c30;
     --surface-soft: #1c2540;
+
     --text: #f1f5ff;
     --text-muted: #9ca9c5;
+
     --border: #29344e;
     --shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
 }
 
-/* Global Styles */
+/* GLOBAL STYLES */
+
 html {
     scroll-behavior: smooth;
 }
@@ -76,17 +86,23 @@ a {
     margin: auto;
 }
 
-/* Buttons */
+
+/* =================================
+   2. BUTTONS
+================================= */
+
 .btn-primary {
     background: linear-gradient(135deg, var(--primary), var(--secondary));
     color: white;
     padding: 13px 22px;
     border-radius: 12px;
     font-weight: 600;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
+
     transition: 0.3s;
 }
 
@@ -110,7 +126,11 @@ a {
     transform: translateY(-2px);
 }
 
-/* Navbar */
+
+/* =================================
+   3. NAVBAR
+================================= */
+
 .navbar {
     position: sticky;
     top: 0;
@@ -122,6 +142,7 @@ a {
 
 .nav-container {
     height: 76px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -138,8 +159,10 @@ a {
 .logo-icon {
     width: 38px;
     height: 38px;
+
     display: grid;
     place-items: center;
+
     background: linear-gradient(135deg, var(--primary), var(--secondary));
     color: white;
     border-radius: 12px;
@@ -181,7 +204,11 @@ a {
     padding: 10px 16px;
 }
 
-/* Hero Section */
+
+/* =================================
+   4. HERO SECTION
+================================= */
+
 .hero {
     padding: 100px 0;
     overflow: hidden;
@@ -202,12 +229,16 @@ a {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+
     padding: 9px 14px;
+
     background: rgba(99, 91, 255, 0.1);
     color: var(--primary);
+
     border-radius: 30px;
     font-size: 13px;
     font-weight: 600;
+
     margin-bottom: 25px;
 }
 
@@ -219,7 +250,13 @@ a {
 }
 
 .gradient-text {
-    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary),
+        var(--accent)
+    );
+
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -260,7 +297,11 @@ a {
     margin-top: 5px;
 }
 
-/* Resume Mockup */
+
+/* =================================
+   5. RESUME MOCKUP
+================================= */
+
 .hero-visual {
     position: relative;
     display: flex;
@@ -271,11 +312,15 @@ a {
 .resume-mockup {
     background: white;
     color: #172033;
+
     width: 390px;
     min-height: 470px;
+
     padding: 35px;
     border-radius: 12px;
+
     box-shadow: 0 30px 80px rgba(99, 91, 255, 0.15);
+
     transform: rotate(2deg);
     animation: float 5s ease-in-out infinite;
 }
@@ -334,15 +379,22 @@ a {
     font-size: 9px;
 }
 
-/* Floating Cards */
+
+/* =================================
+   6. FLOATING CARDS
+================================= */
+
 .floating-card {
     position: absolute;
+
     display: flex;
     align-items: center;
     gap: 12px;
+
     background: var(--surface);
     padding: 14px;
     border-radius: 15px;
+
     box-shadow: var(--shadow);
     z-index: 2;
 }
@@ -377,15 +429,23 @@ a {
 .score-circle {
     width: 45px;
     height: 45px;
+
     border-radius: 50%;
+
     display: grid;
     place-items: center;
+
     color: #14b8a6;
     border: 4px solid #14b8a6;
+
     font-weight: 700;
 }
 
-/* Section Styles */
+
+/* =================================
+   7. SECTION STYLES
+================================= */
+
 .section {
     padding: 100px 0;
 }
@@ -414,7 +474,11 @@ a {
     line-height: 1.7;
 }
 
-/* Features */
+
+/* =================================
+   8. FEATURES
+================================= */
+
 .features-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -426,7 +490,7 @@ a {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    transition: 0.3s;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .feature-card:hover {
@@ -438,8 +502,10 @@ a {
 .feature-icon {
     width: 55px;
     height: 55px;
+
     display: grid;
     place-items: center;
+
     border-radius: 15px;
     font-size: 23px;
     margin-bottom: 25px;
@@ -475,7 +541,11 @@ a {
     font-size: 14px;
 }
 
-/* Templates */
+
+/* =================================
+   9. TEMPLATES
+================================= */
+
 .templates-section {
     background: var(--surface-soft);
 }
@@ -491,7 +561,7 @@ a {
     border: 1px solid var(--border);
     border-radius: 18px;
     overflow: hidden;
-    transition: 0.3s;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .template-card:hover {
@@ -502,7 +572,9 @@ a {
 .template-preview {
     height: 300px;
     padding: 25px;
+
     background: #e9edf8;
+
     display: flex;
     justify-content: center;
 }
@@ -518,6 +590,18 @@ a {
 .template-minimal {
     background: #e9f3ef;
 }
+
+/* Template SVG images */
+
+.resume-template-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 220px;
+    object-fit: contain;
+}
+
+/* Old preview elements */
 
 .preview-content h5,
 .classic-preview h5,
@@ -589,9 +673,11 @@ a {
 
 .template-info {
     padding: 20px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
 }
 
 .template-info p {
@@ -600,12 +686,20 @@ a {
     margin-top: 5px;
 }
 
+.template-info small {
+    display: block;
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
 .template-select {
     background: var(--surface-soft);
     color: var(--primary);
     padding: 10px 15px;
     border-radius: 10px;
     font-weight: 600;
+    flex-shrink: 0;
 }
 
 .template-select:hover {
@@ -613,7 +707,11 @@ a {
     color: white;
 }
 
-/* Steps */
+
+/* =================================
+   10. HOW IT WORKS
+================================= */
+
 .steps-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -622,11 +720,14 @@ a {
 
 .step-card {
     padding: 30px;
+
     border: 1px solid var(--border);
     background: var(--surface);
+
     border-radius: var(--radius);
     position: relative;
-    transition: 0.3s;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .step-card:hover {
@@ -657,7 +758,11 @@ a {
     line-height: 1.7;
 }
 
-/* CTA */
+
+/* =================================
+   11. CTA
+================================= */
+
 .cta-section {
     padding: 100px 0;
     background: linear-gradient(135deg, #635bff, #8b5cf6);
@@ -699,7 +804,11 @@ a {
     margin-top: 15px;
 }
 
-/* Footer */
+
+/* =================================
+   12. FOOTER
+================================= */
+
 .footer {
     padding: 60px 0 25px;
 }
@@ -725,15 +834,23 @@ a {
     color: var(--text-muted);
 }
 
-/* Modals */
+
+/* =================================
+   13. MODALS
+================================= */
+
 .modal-overlay {
     position: fixed;
     inset: 0;
+
     background: rgba(0, 0, 0, 0.6);
+
     z-index: 500;
+
     display: none;
     justify-content: center;
     align-items: center;
+
     padding: 20px;
 }
 
@@ -743,10 +860,13 @@ a {
 
 .modal {
     background: var(--surface);
+
     width: 100%;
     max-width: 430px;
+
     padding: 35px;
     border-radius: 22px;
+
     position: relative;
     animation: fadeUp 0.3s ease;
 }
@@ -755,6 +875,7 @@ a {
     position: absolute;
     right: 20px;
     top: 20px;
+
     font-size: 25px;
     background: transparent;
     color: var(--text-muted);
@@ -763,11 +884,15 @@ a {
 .modal-logo {
     width: 50px;
     height: 50px;
+
     background: linear-gradient(135deg, var(--primary), var(--secondary));
     color: white;
+
     border-radius: 15px;
+
     display: grid;
     place-items: center;
+
     margin-bottom: 25px;
 }
 
@@ -795,10 +920,13 @@ a {
 .modal input {
     width: 100%;
     padding: 13px;
+
     border: 1px solid var(--border);
     border-radius: 10px;
+
     background: var(--background);
     color: var(--text);
+
     outline: none;
 }
 
@@ -832,7 +960,11 @@ a {
     font-weight: 600;
 }
 
-/* Builder */
+
+/* =================================
+   14. RESUME BUILDER
+================================= */
+
 .builder-section {
     display: none;
     min-height: 100vh;
@@ -866,6 +998,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
+
     max-width: 700px;
     margin: 40px auto;
 }
@@ -875,6 +1008,7 @@ a {
     flex-direction: column;
     align-items: center;
     gap: 10px;
+
     color: var(--text-muted);
     min-width: 80px;
 }
@@ -882,8 +1016,10 @@ a {
 .progress-step span {
     width: 38px;
     height: 38px;
+
     display: grid;
     place-items: center;
+
     border-radius: 50%;
     background: var(--surface-soft);
     border: 1px solid var(--border);
@@ -922,8 +1058,10 @@ a {
 .builder-card {
     max-width: 900px;
     margin: auto;
+
     background: var(--surface);
     padding: 40px;
+
     border-radius: 22px;
     box-shadow: var(--shadow);
 }
@@ -959,10 +1097,13 @@ a {
 .form-group textarea {
     width: 100%;
     padding: 13px;
+
     background: var(--background);
     color: var(--text);
+
     border: 1px solid var(--border);
     border-radius: 10px;
+
     outline: none;
 }
 
@@ -982,10 +1123,13 @@ a {
 
 .ai-suggest-btn {
     align-self: flex-start;
+
     background: rgba(99, 91, 255, 0.1);
     color: var(--primary);
+
     padding: 10px 13px;
     border-radius: 9px;
+
     font-weight: 600;
 }
 
@@ -996,7 +1140,11 @@ a {
     gap: 15px;
 }
 
-/* Template Chooser */
+
+/* =================================
+   15. TEMPLATE CHOOSER
+================================= */
+
 .builder-template-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1019,12 +1167,16 @@ a {
 
 .template-mini {
     height: 200px;
+
     background: white;
     color: #172033;
+
     display: grid;
     place-items: center;
+
     border-radius: 8px;
     margin-bottom: 15px;
+
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
 }
 
@@ -1044,13 +1196,20 @@ a {
     font-weight: 300;
 }
 
-/* Processing */
+
+/* =================================
+   16. PROCESSING
+================================= */
+
 .processing-card {
     background: var(--surface);
+
     max-width: 600px;
     margin: auto;
+
     text-align: center;
     padding: 60px 40px;
+
     border-radius: 22px;
     box-shadow: var(--shadow);
 }
@@ -1058,12 +1217,16 @@ a {
 .processing-animation {
     width: 100px;
     height: 100px;
+
     border-radius: 50%;
     margin: auto auto 25px;
+
     background: rgba(99, 91, 255, 0.1);
     color: var(--primary);
+
     display: grid;
     place-items: center;
+
     font-size: 40px;
     animation: pulse 1.5s infinite;
 }
@@ -1084,6 +1247,7 @@ a {
 .processing-bar {
     width: 0%;
     height: 100%;
+
     background: linear-gradient(90deg, var(--primary), var(--secondary));
     transition: width 0.5s;
 }
@@ -1094,25 +1258,36 @@ a {
     font-size: 13px;
 }
 
-/* Result */
+
+/* =================================
+   17. RESUME RESULT
+================================= */
+
 .result-card {
     max-width: 700px;
     margin: auto;
+
     padding: 40px;
     background: var(--surface);
+
     border-radius: 22px;
     box-shadow: var(--shadow);
+
     text-align: center;
 }
 
 .success-icon {
     width: 65px;
     height: 65px;
+
     border-radius: 50%;
+
     display: grid;
     place-items: center;
+
     background: #14b8a6;
     color: white;
+
     font-size: 25px;
     margin: auto auto 20px;
 }
@@ -1125,22 +1300,28 @@ a {
 .ats-result {
     background: var(--surface-soft);
     padding: 25px;
+
     border-radius: 18px;
+
     display: flex;
     align-items: center;
     gap: 25px;
+
     text-align: left;
 }
 
 .ats-score-circle {
     width: 110px;
     height: 110px;
+
     border: 9px solid #14b8a6;
     border-radius: 50%;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     color: #14b8a6;
     flex-shrink: 0;
 }
@@ -1168,6 +1349,7 @@ a {
 .ats-item {
     display: flex;
     justify-content: space-between;
+
     padding: 15px 0;
     border-bottom: 1px solid var(--border);
 }
@@ -1183,7 +1365,11 @@ a {
     flex-wrap: wrap;
 }
 
-/* Resume Download Buttons */
+
+/* =================================
+   18. RESUME DOWNLOAD BUTTONS
+================================= */
+
 .download-heading {
     margin: 25px 0 15px;
     text-align: center;
@@ -1193,6 +1379,7 @@ a {
     display: flex;
     flex-direction: column;
     gap: 15px;
+
     max-width: 450px;
     margin: 0 auto;
 }
@@ -1201,13 +1388,18 @@ a {
     display: flex;
     align-items: center;
     gap: 15px;
+
     padding: 18px;
+
     border: 1px solid var(--border);
     border-radius: 14px;
+
     background: var(--surface);
     color: var(--text);
+
     cursor: pointer;
     transition: 0.3s ease;
+
     text-align: left;
 }
 
@@ -1248,22 +1440,32 @@ a {
     display: flex;
     justify-content: center;
     gap: 15px;
+
     margin-top: 25px;
     flex-wrap: wrap;
 }
 
-/* Chatbot */
+
+/* =================================
+   19. CHATBOT
+================================= */
+
 .chat-launcher {
     position: fixed;
     bottom: 25px;
     right: 25px;
+
     width: 60px;
     height: 60px;
+
     border-radius: 50%;
+
     background: linear-gradient(135deg, var(--primary), var(--secondary));
     color: white;
+
     font-size: 23px;
     box-shadow: 0 10px 30px rgba(99, 91, 255, 0.3);
+
     z-index: 300;
 }
 
@@ -1271,16 +1473,21 @@ a {
     position: fixed;
     bottom: 100px;
     right: 25px;
+
     width: 370px;
     max-width: calc(100vw - 30px);
     height: 500px;
+
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 20px;
+
     box-shadow: var(--shadow);
     z-index: 300;
+
     display: none;
     flex-direction: column;
+
     overflow: hidden;
 }
 
@@ -1293,7 +1500,9 @@ a {
     display: flex;
     align-items: center;
     gap: 12px;
+
     padding: 18px;
+
     background: linear-gradient(135deg, var(--primary), var(--secondary));
     color: white;
 }
@@ -1301,9 +1510,12 @@ a {
 .chat-avatar {
     width: 40px;
     height: 40px;
+
     border-radius: 50%;
+
     display: grid;
     place-items: center;
+
     background: rgba(255, 255, 255, 0.2);
 }
 
@@ -1342,10 +1554,13 @@ a {
 
 .message-content {
     max-width: 85%;
+
     padding: 12px;
     border-radius: 12px;
+
     font-size: 13px;
     line-height: 1.6;
+
     white-space: pre-wrap;
 }
 
@@ -1368,10 +1583,13 @@ a {
 
 .chat-suggestions button {
     white-space: nowrap;
+
     background: var(--surface-soft);
     color: var(--primary);
+
     padding: 8px 10px;
     border-radius: 20px;
+
     font-size: 11px;
 }
 
@@ -1384,11 +1602,14 @@ a {
 
 .chat-input-area input {
     flex: 1;
+
     background: var(--background);
     border: 1px solid var(--border);
     color: var(--text);
+
     padding: 12px;
     border-radius: 10px;
+
     outline: none;
 }
 
@@ -1399,20 +1620,30 @@ a {
     color: white;
 }
 
-/* Toast */
+
+/* =================================
+   20. TOAST
+================================= */
+
 .toast {
     position: fixed;
     top: 90px;
     right: 25px;
+
     background: var(--surface);
     color: var(--text);
+
     padding: 15px 20px;
     border-radius: 12px;
+
     box-shadow: var(--shadow);
+
     display: flex;
     gap: 10px;
     align-items: center;
+
     z-index: 600;
+
     transform: translateX(150%);
     transition: 0.4s;
 }
@@ -1425,38 +1656,252 @@ a {
     color: #14b8a6;
 }
 
-/* Animations */
+
+/* =================================
+   21. MY RESUMES SECTION
+================================= */
+
+.my-resumes-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Resume List Grid */
+
+#resumeList {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* Resume Card */
+
+.resume-card {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    padding: 25px;
+
+    box-shadow: var(--shadow);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+
+    transition: 0.3s ease;
+}
+
+.resume-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+
+    box-shadow: 0 15px 35px rgba(99, 91, 255, 0.12);
+}
+
+/* Resume Information */
+
+.resume-card-info h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+
+    margin-bottom: 9px;
+
+    overflow-wrap: anywhere;
+}
+
+.resume-card-info p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.resume-card-info small {
+    display: inline-block;
+
+    background: rgba(99, 91, 255, 0.10);
+    color: var(--primary);
+
+    padding: 7px 11px;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-transform: capitalize;
+}
+
+/* Resume Card Action Buttons */
+
+.resume-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* Edit Button */
+
+.resume-card-actions .btn-secondary {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px 15px;
+    border-radius: 10px;
+
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.resume-card-actions .btn-secondary:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* Delete Button */
+
+.btn-delete {
+    width: 46px;
+    height: 43px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(239, 68, 68, 0.10);
+    color: #ef4444;
+
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-delete:hover {
+    background: #ef4444;
+    color: #ffffff;
+    border-color: #ef4444;
+
+    transform: translateY(-2px);
+}
+
+.btn-delete:active {
+    transform: scale(0.95);
+}
+
+.btn-delete:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Empty State */
+
+#resumeList > p {
+    grid-column: 1 / -1;
+
+    text-align: center;
+    color: var(--text-muted);
+
+    padding: 35px;
+
+    background: var(--surface);
+    border: 1px dashed var(--border);
+
+    border-radius: 15px;
+}
+
+
+/* =================================
+   22. REQUIRED FIELD INDICATORS
+================================= */
+
+.required-star {
+    color: #ef4444;
+    font-weight: 700;
+    margin-left: 3px;
+}
+
+.required-note {
+    font-size: 13px;
+    color: var(--text-muted);
+
+    margin-top: -5px;
+    margin-bottom: 20px;
+}
+
+.required-note .required-star {
+    font-size: 16px;
+}
+
+
+/* =================================
+   23. ANIMATIONS
+================================= */
+
 @keyframes fadeUp {
+
     from {
         opacity: 0;
         transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
+
 }
 
 @keyframes float {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: rotate(2deg) translateY(0);
     }
+
     50% {
         transform: rotate(2deg) translateY(-15px);
     }
+
 }
 
 @keyframes pulse {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: scale(1);
     }
+
     50% {
         transform: scale(1.1);
     }
+
 }
 
-/* Responsive Design */
+
+/* =================================
+   24. RESPONSIVE DESIGN
+================================= */
+
 @media (max-width: 1000px) {
+
     .hero-container {
         gap: 40px;
     }
@@ -1468,9 +1913,19 @@ a {
     .steps-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+}
+
+@media (max-width: 900px) {
+
+    #resumeList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
 }
 
 @media (max-width: 768px) {
+
     .nav-links {
         display: none;
     }
@@ -1549,9 +2004,23 @@ a {
         flex-direction: column;
         text-align: center;
     }
+
+}
+
+@media (max-width: 600px) {
+
+    #resumeList {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-card {
+        padding: 20px;
+    }
+
 }
 
 @media (max-width: 480px) {
+
     .nav-container {
         height: 65px;
     }
@@ -1596,5 +2065,424 @@ a {
     .chat-window {
         right: 15px;
         bottom: 90px;
+    }
+
+    .template-info {
+        flex-wrap: wrap;
+    }
+
+    .template-select {
+        width: 100%;
+    }
+
+    .resume-card-actions {
+        gap: 8px;
+    }
+
+    .resume-card-actions .btn-secondary {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+   25. RESUME PREVIEW MODAL
+========================================= */
+
+#previewModal {
+    z-index: 10000;
+    padding: 15px;
+}
+
+#previewModal .preview-modal {
+    width: 95%;
+    max-width: 1050px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+#previewModal .preview-modal > h2 {
+    margin-bottom: 8px;
+}
+
+#previewModal .preview-modal > p {
+    margin-bottom: 20px;
+}
+
+#previewModal .resume-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+#previewModal .resume-actions button {
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+
+    #previewModal {
+        padding: 5px;
+    }
+
+    #previewModal .preview-modal {
+        width: 100%;
+        padding: 12px;
+    }
+
+    #resumePreviewContent {
+        overflow-x: auto;
+    }
+
+}
+
+
+/* =========================================
+   26. HERO TYPEWRITER ANIMATION
+========================================= */
+
+.hero-title {
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    min-height: 210px;
+    overflow-wrap: break-word;
+}
+
+.hero-title .highlight {
+    background: linear-gradient(90deg, #8057ff, #24c6b7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-title::after {
+    content: "|";
+    display: inline-block;
+    margin-left: 4px;
+    color: #8057ff;
+    animation: blinkCursor 0.7s infinite;
+}
+
+@keyframes blinkCursor {
+
+    50% {
+        opacity: 0;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .hero-title {
+        font-size: 42px;
+        min-height: 150px;
+    }
+
+}
+
+
+/* =========================================
+   27. SCROLL REVEAL ANIMATIONS
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-left.active,
+.reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* =========================================
+   CARD HOVER EFFECTS
+========================================= */
+
+.feature-card,
+.template-card,
+.step-card,
+.resume-card {
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.feature-card:hover,
+.template-card:hover,
+.step-card:hover,
+.resume-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(99, 91, 255, 0.15);
+    border-color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal-left,
+    .reveal-right {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* =========================================
+   28. EXTRA SMALL SCREEN IMPROVEMENTS
+========================================= */
+
+@media (max-width: 400px) {
+
+    .hero-title {
+        font-size: 35px;
+        min-height: 130px;
+    }
+
+    .hero-stats {
+        gap: 12px;
+    }
+
+    .hero-stats h3 {
+        font-size: 21px;
+    }
+
+    .builder-card {
+        padding: 18px;
+    }
+
+    .result-card {
+        padding: 20px;
+    }
+
+    .progress-step small {
+        font-size: 8px;
+    }
+
+}
+
+
+/* =========================================
+   29. ACCESSIBILITY - REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal,
+    .reveal-left,
+    .reveal-right {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+}
+
+/* =========================================
+   30. CLASSIC RESUME PREVIEW - COMPACT LAYOUT
+   Only affects the Classic resume template
+========================================= */
+
+.rp-classic {
+    background: #ffffff;
+    color: #172033;
+    font-family: Georgia, "Times New Roman", serif;
+
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+
+    padding: 38px 55px;
+
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+/* Header */
+
+.rp-classic .rp-classic-header {
+    text-align: center;
+
+    padding-bottom: 15px;
+    margin-bottom: 19px;
+
+    border-bottom: 1.5px solid #475569;
+}
+
+.rp-classic .rp-classic-header h1 {
+    font-size: 29px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.rp-classic .rp-classic-header h2 {
+    font-size: 15px;
+    font-weight: 400;
+    margin-bottom: 7px;
+}
+
+/* Contact details */
+
+.rp-classic .rp-classic-contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+    column-gap: 7px;
+    row-gap: 3px;
+
+    font-size: 10px;
+    line-height: 1.4;
+    color: #475569;
+}
+
+/* Sections */
+
+.rp-classic .rp-section {
+    margin-bottom: 15px;
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.rp-classic .rp-section h3 {
+    font-size: 14px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+
+    border-bottom: 1px solid #64748b;
+}
+
+.rp-classic .rp-section-content {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Paragraphs */
+
+.rp-classic .rp-paragraph {
+    margin: 0 0 4px;
+    line-height: 1.4;
+}
+
+/* Bullet points */
+
+.rp-classic .rp-bullet {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 7px;
+
+    margin: 0 0 4px 10px;
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.rp-classic .rp-bullet-marker {
+    flex-shrink: 0;
+}
+
+/* Experience and project details */
+
+.rp-classic .rp-entry {
+    margin-bottom: 7px;
+}
+
+.rp-classic .rp-entry-title {
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.rp-classic .rp-entry-details {
+    font-size: 11px;
+    color: #475569;
+    margin-bottom: 3px;
+}
+
+/* Avoid excessive spacing in lists */
+
+.rp-classic ul,
+.rp-classic ol {
+    margin-top: 3px;
+    margin-bottom: 5px;
+    padding-left: 20px;
+}
+
+.rp-classic li {
+    margin-bottom: 3px;
+    line-height: 1.4;
+}
+
+/* Ensure Classic preview fits smaller screens */
+
+@media (max-width: 768px) {
+    .rp-classic {
+        padding: 25px 22px;
+    }
+
+    .rp-classic .rp-classic-header h1 {
+        font-size: 25px;
+    }
+
+    .rp-classic .rp-section h3 {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .rp-classic {
+        padding: 20px 15px;
+    }
+
+    .rp-classic .rp-classic-header h1 {
+        font-size: 22px;
+    }
+
+    .rp-classic .rp-classic-contact {
+        font-size: 9px;
+    }
+
+    .rp-classic .rp-section-content {
+        font-size: 11px;
     }
 }
