@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from routes.test_route import test_bp
 from routes.resume_routes import resume_bp
 from routes.auth_routes import auth_bp
-
+from routes.ai_routes import ai_bp
 
 # Load environment variables
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,7 +16,7 @@ load_dotenv(os.path.join(BACKEND_DIR, ".env"))
 
 
 # Frontend folder path
-FRONTEND_FOLDER = os.path.join(BASE_DIR, "frontend")
+FRONTEND_FOLDER = os.path.join(BASE_DIR, "Frontend")
 
 
 # Initialize Flask
@@ -41,7 +41,7 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.register_blueprint(test_bp)
 app.register_blueprint(resume_bp)
 app.register_blueprint(auth_bp)
-
+app.register_blueprint(ai_bp)
 
 # Home route - serve HTML
 @app.route("/", methods=["GET"])

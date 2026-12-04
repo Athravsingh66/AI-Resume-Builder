@@ -1,0 +1,382 @@
+
+import os
+import json
+
+from flask import Blueprint, request, jsonify
+from google import genai
+
+
+ai_bp = Blueprint("ai", __name__, url_prefix="/api/ai")
+
+
+# Create Gemini client
+def get_gemini_client():
+    api_key = os.getenv("GEMINI_API_KEY")
+
+    if not api_key:
+        raise ValueError("GEMINI_API_KEY is missing from .env")
+
+    return genai.Client(api_key=api_key)
+
+
+# Test Gemini API connection
+@ai_bp.route("/test", methods=["POST"])
+def test_gemini():
+
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
+    data = request.get_json(silent=True) or {}
+
+    prompt = data.get(
+        "prompt",
+        "Reply with exactly: Gemini connection successful."
+    ).strip()
+
+    if not prompt:
+        return jsonify({
+            "status": "error",
+            "message": "Prompt cannot be empty"
+        }), 400
+
+    try:
+        client = get_gemini_client()
+
+        response = client.models.generate_content(
+            model=model,
+            contents=prompt
+        )
+
+        return jsonify({
+            "status": "success",
+            "model": model,
+            "response": response.text
+        }), 200
+
+    except Exception as e:
+        print("Gemini API Error:", type(e).__name__, str(e))
+
+        return jsonify({
+            "status": "error",
+            "message": "Gemini request failed"
+        }), 502
+
+
+# AI Resume Generator
+@ai_bp.route("/generate", methods=["POST"])
+def generate_resume():
+
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
+    data = request.get_json(silent=True) or {}
+
+    full_name = data.get("full_name", "").strip()
+    target_role = data.get("target_role", "").strip()
+
+    if not full_name or not target_role:
+        return jsonify({
+            "status": "error",
+            "message": "Full name and target role are required"
+        }), 400
+
+    prompt = f"""
+    You are an expert professional resume writer.
+
+    Create professional, ATS-friendly resume content using ONLY
+    the information provided by the user.
+
+    Do not invent companies, degrees, dates, skills, achievements,
+    experience, or certifications.
+
+    Improve the wording while preserving the actual meaning.
+
+    USER INFORMATION:
+    {json.dumps(data, indent=2, ensure_ascii=False)}
+
+    Return ONLY valid JSON in this exact structure:
+
+    {{
+        "summary": "Professional summary",
+        "skills": ["Skill 1", "Skill 2"],
+        "experience": [
+            {{
+                "role": "Job role",
+                "company": "Company name",
+                "duration": "Duration",
+                "description": ["Achievement or responsibility"]
+            }}
+        ],
+        "projects": [
+            {{
+                "name": "Project name",
+                "description": "Professional project description",
+                "technologies": ["Technology 1", "Technology 2"]
+            }}
+        ],
+        "certifications": [
+            {{
+                "name": "Certification name",
+                "issuer": "Issuing organization",
+                "year": "Year"
+            }}
+        ]
+    }}
+    """
+
+    try:
+        client = get_gemini_client()
+
+        response = client.models.generate_content(
+            model=model,
+            contents=prompt
+        )
+
+        if not response.text:
+            return jsonify({
+                "status": "error",
+                "message": "Gemini returned an empty response"
+            }), 502
+
+        generated_content = json.loads(response.text)
+
+        return jsonify({
+            "status": "success",
+            "message": "Resume content generated successfully",
+            "data": generated_content
+        }), 200
+
+    except json.JSONDecodeError:
+        return jsonify({
+            "status": "error",
+            "message": "Gemini returned an invalid JSON response"
+        }), 502
+
+    except Exception as e:
+        print("Resume Generation Error:", type(e).__name__, str(e))
+
+        return jsonify({
+            "status": "error",
+            "message": "Unable to generate resume content"
+        }), 502
+
+
+
+# AI Resume Summary Improver
+@ai_bp.route("/improve", methods=["POST"])
+def improve_summary():
+
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
+    data = request.get_json(silent=True) or {}
+
+    full_name = data.get("full_name", "").strip()
+    job_title = data.get("job_title", "").strip()
+    target_role = data.get("target_role", "").strip()
+    skills = data.get("skills", "")
+    education = data.get("education", "")
+    summary = data.get("summary", "")
+
+    if not full_name or not target_role:
+        return jsonify({
+            "status": "error",
+            "message": "Full name and target role are required"
+        }), 400
+
+    prompt = f"""
+    You are an expert professional resume writer.
+
+    Improve the following professional resume summary.
+
+    Instructions:
+    - Write a professional, concise and ATS-friendly summary.
+    - Tailor it to the target job role.
+    - Use the provided skills and education.
+    - Do not invent experience, achievements, qualifications or skills.
+    - If the user is a student or fresher, write an appropriate
+      student/fresher summary.
+    - Return only the improved summary text.
+    - Do not include headings or explanations.
+
+    Full Name: {full_name}
+    Professional Title: {job_title}
+    Target Role: {target_role}
+    Education: {education}
+    Skills: {skills}
+    Existing Summary: {summary}
+    """
+
+    try:
+        client = get_gemini_client()
+
+        response = client.models.generate_content(
+            model=model,
+            contents=prompt
+        )
+
+        if not response.text:
+            return jsonify({
+                "status": "error",
+                "message": "Gemini returned an empty response"
+            }), 502
+
+        return jsonify({
+            "status": "success",
+            "message": "Summary improved successfully",
+            "data": {
+                "summary": response.text.strip()
+            }
+        }), 200
+
+    except Exception as e:
+        print("Summary Improvement Error:", type(e).__name__, str(e))
+
+        return jsonify({
+            "status": "error",
+            "message": "Unable to improve summary"
+        }), 502
+
+
+# =============================================
+# AI ATS RESUME ANALYZER
+# =============================================
+
+@ai_bp.route("/analyze", methods=["POST"])
+def analyze_resume():
+
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
+    data = request.get_json(silent=True) or {}
+
+    full_name = data.get("full_name", "").strip()
+    target_role = data.get("target_role", "").strip()
+
+    if not full_name or not target_role:
+        return jsonify({
+            "status": "error",
+            "message": "Full name and target role are required"
+        }), 400
+
+    # Resume information
+    resume_information = {
+        "full_name": full_name,
+        "job_title": data.get("job_title", ""),
+        "target_role": target_role,
+        "summary": data.get("summary", ""),
+        "education": data.get("education", ""),
+        "skills": data.get("skills", ""),
+        "experience": data.get("experience", ""),
+        "projects": data.get("projects", ""),
+        "certifications": data.get("certifications", "")
+    }
+
+    prompt = f"""
+    You are a professional ATS resume evaluator.
+
+    Analyze the following resume for the target job role.
+
+    RESUME INFORMATION:
+    {json.dumps(resume_information, indent=2, ensure_ascii=False)}
+
+    Evaluate these four areas:
+
+    1. overall_score:
+       Overall resume quality and suitability for the target role.
+
+    2. keyword_match:
+       Presence of relevant skills and keywords for the target role.
+       Do not claim an exact job-description match because no job
+       description has been supplied.
+
+    3. structure_score:
+       Completeness and organization of resume sections.
+
+    4. readability_score:
+       Clarity, grammar, conciseness and professional wording.
+
+    SCORING RULES:
+    - Give each score as an integer from 0 to 100.
+    - Evaluate the actual information supplied.
+    - Do not give high scores simply because fields are filled.
+    - Do not invent missing qualifications or experience.
+    - Be fair to students and freshers.
+    - Explain important weaknesses honestly.
+
+    Return ONLY valid JSON in this exact structure:
+
+    {{
+        "overall_score": 75,
+        "keyword_match": 70,
+        "structure_score": 80,
+        "readability_score": 85,
+        "description": "Short overall resume assessment.",
+        "suggestions": [
+            "Specific improvement suggestion 1",
+            "Specific improvement suggestion 2",
+            "Specific improvement suggestion 3"
+        ]
+    }}
+    """
+
+    try:
+
+        client = get_gemini_client()
+
+        response = client.models.generate_content(
+            model=model,
+            contents=prompt
+        )
+
+        if not response.text:
+            return jsonify({
+                "status": "error",
+                "message": "Gemini returned an empty response"
+            }), 502
+
+        # Remove possible Markdown JSON formatting.
+        generated_text = response.text.strip()
+
+        if generated_text.startswith("```"):
+            generated_text = generated_text.replace("```json", "", 1)
+            generated_text = generated_text.replace("```", "").strip()
+
+        analysis = json.loads(generated_text)
+
+        # Validate score fields.
+        score_fields = [
+            "overall_score",
+            "keyword_match",
+            "structure_score",
+            "readability_score"
+        ]
+
+        for field in score_fields:
+
+            score = analysis.get(field)
+
+            if not isinstance(score, int) or not 0 <= score <= 100:
+                raise ValueError("Invalid ATS score returned by AI")
+
+        if not isinstance(analysis.get("suggestions"), list):
+            raise ValueError("Invalid suggestions returned by AI")
+
+        return jsonify({
+            "status": "success",
+            "message": "Resume analyzed successfully",
+            "data": analysis
+        }), 200
+
+    except json.JSONDecodeError:
+
+        return jsonify({
+            "status": "error",
+            "message": "Gemini returned an invalid analysis"
+        }), 502
+
+    except Exception as e:
+
+        print("ATS Analysis Error:", type(e).__name__, str(e))
+
+        return jsonify({
+            "status": "error",
+            "message": "Unable to analyze resume"
+        }), 502
+

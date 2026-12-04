@@ -2486,3 +2486,78 @@ a {
         font-size: 11px;
     }
 }
+
+
+/* =================================
+   AI IMPROVEMENT SUGGESTIONS
+================================= */
+
+.ats-suggestions {
+    margin-top: 25px;
+    padding: 22px;
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 14px;
+}
+
+.ats-suggestions h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 18px;
+    color: var(--text-color, #222222);
+}
+
+.ats-suggestions h3 i {
+    color: #e89b35;
+}
+
+.ats-suggestions ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ats-suggestions li {
+    position: relative;
+    padding: 12px 12px 12px 30px;
+    margin-bottom: 10px;
+    background: var(--input-bg, #f8f9fc);
+    border-radius: 9px;
+    color: var(--text-color, #444444);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.ats-suggestions li:last-child {
+    margin-bottom: 0;
+}
+
+.ats-suggestions li::before {
+    content: "✓";
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    color: #16a36a;
+    font-weight: bold;
+}
+
+/* Responsive styling */
+
+@media (max-width: 600px) {
+
+    .ats-suggestions {
+        padding: 16px;
+    }
+
+    .ats-suggestions h3 {
+        font-size: 16px;
+    }
+
+    .ats-suggestions li {
+        font-size: 13px;
+    }
+
+}
+

@@ -1218,34 +1218,6 @@ function selectTemplate(template) {
     showToast(selectedTemplate + " template selected!");
 }
 
-
-// =============================================
-// 12. AI SUMMARY DEMO
-// =============================================
-
-function generateSummary() {
-
-    const summary = document.getElementById("summary");
-
-    const jobTitle =
-        document.getElementById("jobTitle")?.value.trim() || "";
-
-    const skills =
-        document.getElementById("skills")?.value.trim() || "";
-
-    if (!summary) return;
-
-    if (!jobTitle && !skills) {
-        showToast("Enter your role and skills first.");
-        return;
-    }
-
-    summary.value = `Motivated ${jobTitle || "professional"} with a strong foundation in ${skills || "relevant skills"}. Passionate about learning, solving problems, and contributing to impactful projects. Seeking opportunities to apply technical knowledge and grow professionally.`;
-
-    showToast("Demo summary generated!");
-}
-
-
 // =============================================
 // 13. PROFILE PHOTO HANDLING
 // =============================================
@@ -1398,6 +1370,7 @@ async function saveResume(data) {
 // 17. PROCESS AND SAVE RESUME
 // =============================================
 
+
 async function processResume() {
 
     const resumeForm = document.getElementById("resumeForm");
@@ -1410,6 +1383,7 @@ async function processResume() {
     if (!resumeForm.reportValidity()) return;
 
     const formData = getResumeData();
+    const resumeData = prepareResumeData(formData);
 
     const generateButton = document.querySelector(
         "#builderStep1 .builder-footer .btn-primary"
@@ -1430,35 +1404,80 @@ async function processResume() {
 
         goToStep(2);
 
-        progressBar.style.width = "0%";
+        progressBar.style.width = "10%";
+        status.textContent = "Saving your resume...";
 
-        const messages = [
-            "Analyzing your details...",
-            "Improving resume content...",
-            "Checking ATS compatibility...",
-            "Optimizing keywords...",
-            "Preparing your resume..."
-        ];
+        // STEP 1: Save resume in MySQL
+        const savedResume = await saveResume(formData);
 
-        const result = await saveResume(formData);
+        console.log("Resume saved:", savedResume);
 
-        console.log("Resume saved successfully:", result);
+        progressBar.style.width = "40%";
+        status.textContent = "AI is analyzing your resume...";
 
-        for (let i = 0; i < messages.length; i++) {
+        // STEP 2: Get real AI ATS analysis
+        const response = await fetch("/api/ai/analyze", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify(resumeData)
+        });
 
-            progressBar.style.width = ((i + 1) * 20) + "%";
-            status.textContent = messages[i];
+        const result = await response.json();
 
-            await new Promise(resolve => setTimeout(resolve, 500));
+        if (!response.ok || result.status !== "success") {
+            throw new Error(result.message || "AI analysis failed.");
         }
 
-        generateATSScore();
+        const analysis = result.data;
 
+        console.log("AI ATS Analysis:", analysis);
+
+        progressBar.style.width = "80%";
+        status.textContent = "Preparing your ATS report...";
+
+        // STEP 3: Update ATS scores
+        document.getElementById("atsScore").textContent =
+            analysis.overall_score;
+
+        document.getElementById("keywordScore").textContent =
+            analysis.keyword_match + "%";
+
+        document.getElementById("structureScore").textContent =
+            analysis.structure_score + "%";
+
+        document.getElementById("readabilityScore").textContent =
+            analysis.readability_score + "%";
+
+        document.getElementById("atsDescription").textContent =
+            analysis.description;
+
+        // STEP 4: Display AI suggestions safely
+        const suggestionsList = document.getElementById("atsSuggestions");
+
+        suggestionsList.innerHTML = "";
+
+        analysis.suggestions.forEach(function (suggestion) {
+
+            const li = document.createElement("li");
+
+            li.textContent = suggestion;
+
+            suggestionsList.appendChild(li);
+
+        });
+
+        progressBar.style.width = "100%";
+        status.textContent = "Your resume analysis is ready!";
+
+        // STEP 5: Show result page
         goToStep(3);
 
         await loadResumes();
 
-        showToast("Resume generated successfully!");
+        showToast("AI resume analysis completed!");
 
     } catch (error) {
 
@@ -1474,9 +1493,9 @@ async function processResume() {
 
         generateButton.innerHTML =
             'Generate My Resume <i class="fa-solid fa-wand-magic-sparkles"></i>';
+
     }
 }
-
 
 // =============================================
 // 18. ATS SCORE DEMO
