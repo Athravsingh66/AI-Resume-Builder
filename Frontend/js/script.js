@@ -3158,128 +3158,191 @@ function restartBuilder() {
 
 
 // =============================================
-// 26. CHATBOT
+// 26. AI CHATBOT
 // =============================================
 
 const chatWindow = document.getElementById("chatWindow");
 const chatLauncher = document.getElementById("chatLauncher");
+const closeChatButton = document.getElementById("closeChat");
 
 if (chatLauncher && chatWindow) {
-
     chatLauncher.addEventListener("click", () => {
         chatWindow.classList.toggle("active");
     });
 }
 
-const closeChatButton = document.getElementById("closeChat");
-
 if (closeChatButton && chatWindow) {
-
     closeChatButton.addEventListener("click", () => {
         chatWindow.classList.remove("active");
     });
 }
 
+// Store conversation history while the page remains open
+let chatHistory = [];
+
 
 function addMessage(message, type) {
-
     const chatMessages = document.getElementById("chatMessages");
 
     if (!chatMessages) return;
 
     const messageDiv = document.createElement("div");
-
     messageDiv.className = "chat-message " + type;
 
     const content = document.createElement("div");
-
     content.className = "message-content";
-    content.textContent = message;
+
+    if (type === "bot") {
+        // Convert Markdown into formatted HTML safely
+        const rawHTML = marked.parse(message);
+
+        const cleanHTML = DOMPurify.sanitize(rawHTML);
+
+        content.innerHTML = cleanHTML;
+    } else {
+        // User messages remain plain text
+        content.textContent = message;
+    }
 
     messageDiv.appendChild(content);
-
     chatMessages.appendChild(messageDiv);
 
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-
 // =============================================
-// 27. CHATBOT RESPONSE
+// 27. GEMINI AI CHATBOT RESPONSE
 // =============================================
-
-function getBotResponse(message) {
-
-    const text = message.toLowerCase();
-
-    if (text.includes("resume")) {
-
-        return "Keep your resume clear and concise. Use relevant keywords, strong action verbs, measurable achievements, and a simple ATS-friendly layout. Tailor it to the specific job description.";
-    }
-
-    if (text.includes("skill")) {
-
-        return "Choose skills relevant to your target job. For software roles, examples include Python, SQL, Git, problem-solving, data structures, and project experience. Only list skills you genuinely know.";
-    }
-
-    if (text.includes("project")) {
-
-        return "Projects are important, especially for students. Explain the problem, technologies used, your contribution, and the outcome. Include GitHub links where possible.";
-    }
-
-    if (text.includes("interview")) {
-
-        return "Prepare your introduction, core technical concepts, projects, problem-solving questions, and behavioral examples. Practice explaining your projects clearly.";
-    }
-
-    if (text.includes("ats")) {
-
-        return "ATS compatibility depends on readable formatting, relevant keywords, clear section headings, and matching your resume to the job description. No resume builder can guarantee passing every ATS.";
-    }
-
-    return "I can help with resumes, ATS optimization, projects, skills, interviews, career guidance, and professional summaries. Tell me more about your goal.";
-}
-
 
 const chatForm = document.getElementById("chatForm");
 
+
 if (chatForm) {
-
-    chatForm.addEventListener("submit", event => {
-
+    chatForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const input = document.getElementById("chatInput");
+        const submitButton = chatForm.querySelector('button[type="submit"]');
+        const chatMessages = document.getElementById("chatMessages");
 
-        if (!input) return;
+        if (!input || !chatMessages) return;
 
         const message = input.value.trim();
 
-        if (!message) return;
+        if (message === "") return;
 
+        // Display user's message
         addMessage(message, "user");
 
-        input.value = "";
+        // Store previous conversation history
+        const previousHistory = [...chatHistory];
 
-        setTimeout(() => {
-            addMessage(getBotResponse(message), "bot");
-        }, 500);
+        // Add current user message to history
+        chatHistory.push({
+            role: "user",
+            content: message
+        });
+
+        // Clear input and disable controls
+        input.value = "";
+        input.disabled = true;
+
+        if (submitButton) {
+            submitButton.disabled = true;
+        }
+
+        // Create temporary loading message
+        const loadingMessage = document.createElement("div");
+        loadingMessage.className = "chat-message bot";
+
+        const loadingContent = document.createElement("div");
+        loadingContent.className = "message-content";
+        loadingContent.textContent = "Thinking...";
+
+        loadingMessage.appendChild(loadingContent);
+        chatMessages.appendChild(loadingMessage);
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        try {
+            const response = await fetch("/api/ai/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "include",
+                body: JSON.stringify({
+                    message: message,
+                    history: previousHistory
+                })
+            });
+
+            const data = await response.json();
+
+            // Remove only the loading message
+            loadingMessage.remove();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Server error: " + response.status
+                );
+            }
+
+            if (data.status !== "success" || !data.response) {
+                throw new Error(
+                    data.message || "Invalid response from AI."
+                );
+            }
+
+            // Display Gemini response
+            addMessage(data.response, "bot");
+
+            // Save AI response in conversation history
+            chatHistory.push({
+                role: "assistant",
+                content: data.response
+            });
+
+        } catch (error) {
+            console.error("Chatbot Error:", error);
+
+            // Remove loading message if it still exists
+            loadingMessage.remove();
+
+            // Restore previous history if request failed
+            chatHistory = previousHistory;
+
+            addMessage(
+                "Sorry, I couldn't generate a response. Please try again.",
+                "bot"
+            );
+
+        } finally {
+            // Enable input again
+            input.disabled = false;
+
+            if (submitButton) {
+                submitButton.disabled = false;
+            }
+
+            input.focus();
+        }
     });
 }
 
+// =============================================
+// CHATBOT SUGGESTIONS
+// =============================================
 
 function sendSuggestion(message) {
-
     const input = document.getElementById("chatInput");
     const form = document.getElementById("chatForm");
 
     if (!input || !form) return;
 
     input.value = message;
-
     form.requestSubmit();
 }
-
 
 // =============================================
 // 28. MY RESUMES NAVIGATION
