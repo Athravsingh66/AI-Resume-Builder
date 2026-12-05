@@ -2621,3 +2621,62 @@ a {
     padding-left: 12px;
     margin: 10px 0;
 }
+
+
+/* =========================================
+   31. STAGGERED CARD ANIMATIONS
+========================================= */
+
+/* Feature cards */
+.feature-card.reveal:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.feature-card.reveal:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.feature-card.reveal:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+.feature-card.reveal:nth-child(4) {
+    transition-delay: 0.4s;
+}
+
+/* Template cards */
+.template-card.reveal:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.template-card.reveal:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.template-card.reveal:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+/* How it works cards */
+.step-card.reveal:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.step-card.reveal:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.step-card.reveal:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+.step-card.reveal:nth-child(4) {
+    transition-delay: 0.4s;
+}
+
+/* Remove delay after animation */
+.feature-card.reveal.active,
+.template-card.reveal.active,
+.step-card.reveal.active {
+    transition-delay: 0s;
+}

@@ -4040,3 +4040,85 @@ const revealObserver = new IntersectionObserver(
 revealElements.forEach((element) => {
     revealObserver.observe(element);
 });
+
+
+// =============================================
+// AI SUMMARY IMPROVEMENT
+// =============================================
+
+async function generateSummary() {
+
+    const summaryInput = document.getElementById("summary");
+    const button = document.querySelector(".ai-suggest-btn");
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const jobTitle = document.getElementById("jobTitle").value.trim();
+    const targetRole = document.getElementById("targetRole").value.trim();
+    const skills = document.getElementById("skills").value.trim();
+    const education = document.getElementById("education").value.trim();
+    const summary = summaryInput.value.trim();
+
+    if (!fullName || !targetRole) {
+        showToast("Please enter your name and target job role first.");
+        return;
+    }
+
+    const originalText = button.innerHTML;
+
+    button.disabled = true;
+    button.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Improving...';
+
+    try {
+
+        const response = await fetch("/api/ai/improve", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify({
+                full_name: fullName,
+                job_title: jobTitle,
+                target_role: targetRole,
+                skills: skills,
+                education: education,
+                summary: summary
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || "Unable to improve summary."
+            );
+        }
+
+        if (result.status === "success" && result.data?.summary) {
+
+            summaryInput.value = result.data.summary;
+
+            showToast("Summary improved successfully!");
+
+        } else {
+
+            throw new Error(
+                result.message || "AI could not improve the summary."
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error("Summary Improvement Error:", error);
+
+        showToast(error.message || "Something went wrong.");
+
+    } finally {
+
+        button.disabled = false;
+        button.innerHTML = originalText;
+
+    }
+}
