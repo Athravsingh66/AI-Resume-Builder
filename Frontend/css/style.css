@@ -2680,3 +2680,82 @@ a {
 .step-card.reveal.active {
     transition-delay: 0s;
 }
+
+
+
+/* =========================================
+   CONTACT US SECTION
+========================================= */
+
+.contact-section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.contact-card {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 45px 30px;
+    text-align: center;
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+}
+
+.contact-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: rgba(99, 91, 255, 0.12);
+    color: #635bff;
+    font-size: 27px;
+}
+
+.contact-card h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: #172033 !important;
+    font-weight: 700;
+}
+
+.contact-card p {
+    color: var(--text-secondary, #64748b);
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.contact-email {
+    display: block;
+    color: #635bff;
+    text-decoration: none;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.contact-email:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .contact-card {
+        padding: 35px 20px;
+    }
+
+    .contact-card h3 {
+        font-size: 21px;
+    }
+}
