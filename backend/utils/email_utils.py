@@ -1,8 +1,6 @@
 
 import os
-import smtplib
-
-from email.message import EmailMessage
+import requests
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -10,24 +8,17 @@ load_dotenv()
 
 def send_otp_email(receiver_email, otp):
 
-    sender_email = os.getenv("MAIL_USERNAME")
-    app_password = os.getenv("MAIL_PASSWORD")
+    resend_api_key = os.getenv("RESEND_API_KEY")
 
-    mail_server = os.getenv("MAIL_SERVER", "smtp.gmail.com")
-    mail_port = int(os.getenv("MAIL_PORT", 587))
-
-    if not sender_email or not app_password:
-        print("Gmail configuration is missing.")
+    if not resend_api_key:
+        print("Resend API key is missing.")
         return False
 
-    try:
-        message = EmailMessage()
-
-        message["Subject"] = "Verify Your Email - ReadyBuild Resume"
-        message["From"] = f"ReadyBuild Resume <{sender_email}>"
-        message["To"] = receiver_email
-
-        message.set_content(f"""
+    message = {
+        "from": "ReadyBuild Resume <onboarding@resend.dev>",
+        "to": [receiver_email],
+        "subject": "Verify Your Email - ReadyBuild Resume",
+        "text": f"""
 Hello!
 
 Welcome to ReadyBuild Resume.
@@ -42,18 +33,28 @@ Please do not share this OTP with anyone.
 
 Regards,
 ReadyBuild Resume Team
-""")
+"""
+    }
 
-        with smtplib.SMTP(mail_server, mail_port, timeout=10) as server:
+    try:
 
-            server.starttls()
+        response = requests.post(
+            "https://api.resend.com/emails",
+            headers={
+                "Authorization": f"Bearer {resend_api_key}",
+                "Content-Type": "application/json"
+            },
+            json=message,
+            timeout=15
+        )
 
-            server.login(sender_email, app_password)
+        if response.status_code in (200, 201):
 
-            server.send_message(message)
+            print("OTP email sent successfully!")
+            return True
 
-        print("OTP email sent successfully!")
-        return True
+        print("Resend email failed:", response.status_code, response.text)
+        return False
 
     except Exception as e:
 
