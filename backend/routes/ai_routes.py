@@ -2,8 +2,10 @@
 import os
 import json
 
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, session
 from google import genai
+
+from database import get_db_connection
 
 
 ai_bp = Blueprint("ai", __name__, url_prefix="/api/ai")
@@ -464,8 +466,11 @@ def career_chat():
     message = data.get("message", "")
     history = data.get("history", [])
 
-    # Validate message type.
+    # Get logged-in user and conversation ID
+    user_id = session.get("user_id")
+    conversation_id = data.get("conversation_id")
 
+    # Validate message type
     if not isinstance(message, str):
 
         return jsonify({
@@ -475,8 +480,18 @@ def career_chat():
 
     message = message.strip()
 
-    # Check empty message.
+    # Validate conversation ID for logged-in users
+    if user_id and (
+        not isinstance(conversation_id, str)
+        or not conversation_id.strip()
+    ):
 
+        return jsonify({
+            "status": "error",
+            "message": "Conversation ID is required"
+        }), 400
+
+    # Check empty message
     if not message:
 
         return jsonify({
@@ -484,8 +499,7 @@ def career_chat():
             "message": "Message cannot be empty"
         }), 400
 
-    # Limit current message length.
-
+    # Limit current message length
     if len(message) > 4000:
 
         return jsonify({
@@ -493,8 +507,7 @@ def career_chat():
             "message": "Message is too long. Please keep it under 4000 characters."
         }), 400
 
-    # Validate history.
-
+    # Validate history
     if not isinstance(history, list):
 
         return jsonify({
@@ -502,8 +515,7 @@ def career_chat():
             "message": "Invalid conversation history"
         }), 400
 
-    # Keep only the latest 10 messages.
-
+    # Keep only the latest 10 messages
     history = history[-10:]
 
     conversation = []
@@ -533,8 +545,7 @@ def career_chat():
 
     conversation_text = "\n".join(conversation)
 
-    # Gemini prompt.
-
+    # Gemini prompt
     prompt = f"""
     You are ReadyBuild AI Career Assistant, a helpful and
     professional career mentor.
@@ -589,10 +600,70 @@ def career_chat():
                 "message": "AI returned an empty response"
             }), 502
 
+        ai_message = response.text.strip()
+
+        # Save conversation messages for logged-in users
+        if user_id:
+
+            connection = None
+            cursor = None
+
+            try:
+
+                connection = get_db_connection()
+                cursor = connection.cursor()
+
+                # Save user message
+                cursor.execute("""
+                    INSERT INTO chat_history
+                    (user_id, conversation_id, role, message)
+                    VALUES (%s, %s, %s, %s)
+                """, (
+                    user_id,
+                    conversation_id,
+                    "user",
+                    message
+                ))
+
+                # Save AI response
+                cursor.execute("""
+                    INSERT INTO chat_history
+                    (user_id, conversation_id, role, message)
+                    VALUES (%s, %s, %s, %s)
+                """, (
+                    user_id,
+                    conversation_id,
+                    "assistant",
+                    ai_message
+                ))
+
+                connection.commit()
+
+            except Exception as e:
+
+                if connection:
+                    connection.rollback()
+
+                print("Chat History Save Error:", str(e))
+
+                return jsonify({
+                    "status": "error",
+                    "message": "Unable to save chat history"
+                }), 500
+
+            finally:
+
+                if cursor:
+                    cursor.close()
+
+                if connection and connection.is_connected():
+                    connection.close()
+
+        # Return successful AI response
         return jsonify({
             "status": "success",
             "message": "Response generated successfully",
-            "response": response.text.strip()
+            "response": ai_message
         }), 200
 
     except Exception as e:

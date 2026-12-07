@@ -2,9 +2,11 @@
 <html lang="en">
 
 <head>
+  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="google-site-verification" content="nbOIYVj7xGvPp2enEhcR_292LTyIj9Fc4XQV-aoOw_Y" />
+  
   <title>ReadyBuild Resume</title>
 
   <meta name="description"
@@ -1457,6 +1459,46 @@
 
 
   <!-- AI CHATBOT -->
+
+<!-- CHATBOT LOGIN CHOICE MODAL -->
+
+<div class="modal-overlay" id="chatLoginModal">
+
+  <div class="modal chat-login-modal">
+
+    <button class="modal-close" type="button"
+      onclick="closeModal('chatLoginModal')">
+      &times;
+    </button>
+
+    <div class="modal-logo">
+      <i class="fa-solid fa-robot"></i>
+    </div>
+
+    <h2>Welcome to ReadyBuild AI!</h2>
+
+    <p class="modal-description">
+      Login to save your conversations and access your chat history anytime.
+    </p>
+
+    <button class="btn-primary modal-submit" type="button"
+      onclick="openChatLogin()">
+      <i class="fa-solid fa-right-to-bracket"></i>
+      Login / Register
+    </button>
+
+    <button class="btn-secondary modal-submit" type="button"
+      onclick="continueAsGuest()">
+      Continue as Guest
+    </button>
+
+    <p class="modal-description">
+      Guest conversations won't be saved.
+    </p>
+
+  </div>
+
+</div>
 
   <button class="chat-launcher" id="chatLauncher" type="button">
     <i class="fa-solid fa-comments"></i>

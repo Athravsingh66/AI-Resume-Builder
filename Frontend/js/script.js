@@ -3156,7 +3156,6 @@ function restartBuilder() {
     goToStep(1);
 }
 
-
 // =============================================
 // 26. AI CHATBOT
 // =============================================
@@ -3165,21 +3164,54 @@ const chatWindow = document.getElementById("chatWindow");
 const chatLauncher = document.getElementById("chatLauncher");
 const closeChatButton = document.getElementById("closeChat");
 
-if (chatLauncher && chatWindow) {
-    chatLauncher.addEventListener("click", () => {
-        chatWindow.classList.toggle("active");
+// Open login-choice popup when chatbot launcher is clicked
+// Check login status before opening chatbot
+if (chatLauncher) {
+    chatLauncher.addEventListener("click", async () => {
+
+        try {
+            const response = await fetch("/api/auth/me", {
+                credentials: "include"
+            });
+
+            if (response.ok) {
+                // Already logged in
+                chatWindow.classList.add("active");
+            } else {
+                // Not logged in
+                openModal("chatLoginModal");
+            }
+
+        } catch (error) {
+            console.error("Login status check failed:", error);
+            openModal("chatLoginModal");
+        }
+
     });
 }
 
+// Close chatbot
 if (closeChatButton && chatWindow) {
     closeChatButton.addEventListener("click", () => {
         chatWindow.classList.remove("active");
     });
 }
 
+// Continue as Guest
+function continueAsGuest() {
+    closeModal("chatLoginModal");
+    chatWindow.classList.add("active");
+}
+
+// Login / Register
+function openChatLogin() {
+    closeModal("chatLoginModal");
+    openModal("loginModal");
+}
+
 // Store conversation history while the page remains open
 let chatHistory = [];
-
+let currentConversationId = crypto.randomUUID();
 
 function addMessage(message, type) {
     const chatMessages = document.getElementById("chatMessages");
@@ -3209,7 +3241,6 @@ function addMessage(message, type) {
 
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
-
 // =============================================
 // 27. GEMINI AI CHATBOT RESPONSE
 // =============================================
@@ -3273,7 +3304,8 @@ if (chatForm) {
                 credentials: "include",
                 body: JSON.stringify({
                     message: message,
-                    history: previousHistory
+                    history: previousHistory,
+                    conversation_id: currentConversationId
                 })
             });
 
